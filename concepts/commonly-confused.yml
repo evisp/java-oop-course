@@ -347,3 +347,89 @@ pairs:
       answer: >-
         It does not compile: the switch expression does not cover all
         possible input values.
+
+  - id: private-protected
+    title: "`private` and `protected`"
+    module: module-2
+    lecture: 02-designing-with-objects/inheritance.md
+    source: L7.1 Inheritance
+    a:
+      term: "`private`"
+      text: Only this class can touch it. Subclasses use its methods like anyone else.
+      code: |
+        private double balance;
+        super.withdraw(amount + fee);   // in CheckingAccount
+    b:
+      term: "`protected`"
+      text: Every subclass, including ones written later by anyone, can touch it directly.
+      code: |
+        protected double balance;
+        balance = 1_000_000;            // in any subclass
+    difference: >-
+      `protected` saves the subclass a method call and costs the superclass
+      its rules. Keep fields `private`; let subclasses go through the
+      superclass's methods.
+    check:
+      question: >-
+        `SavingsAccount` needs to know the balance to apply its 100 EUR rule.
+        With `balance` private, how does it find out?
+      answer: >-
+        It calls `getBalance()`, like any other class would, and then hands
+        the withdrawal to `super.withdraw`.
+
+  - id: is-a-has-a
+    title: Is-a and has-a
+    module: module-2
+    lecture: 02-designing-with-objects/polymorphism.md
+    source: L7.2 Polymorphism
+    a:
+      term: Is-a (inheritance)
+      text: The new class is a kind of the old one, and keeps every promise it makes.
+      code: |
+        public class SavingsAccount extends Account
+    b:
+      term: Has-a (composition)
+      text: The new class holds an object in a field and decides what to offer.
+      code: |
+        private final List<Account> accounts
+                = new ArrayList<>();
+    difference: >-
+      Extend only when "is a" holds for everything the parent promises. A
+      customer has accounts; a customer is not a kind of list, so `Customer`
+      holds a list instead of extending `ArrayList`.
+    check:
+      question: >-
+        `CustomerAsList extends ArrayList<Account>`. What can a caller do to
+        one that it cannot do to a `Customer`?
+      answer: >-
+        Call any list method, such as `clear()` or `add(...)`, and change the
+        accounts without any of the customer's rules being checked.
+
+  - id: declared-actual
+    title: Declared type and actual class
+    module: module-2
+    lecture: 02-designing-with-objects/polymorphism.md
+    source: L7.2 Polymorphism
+    a:
+      term: Declared type
+      text: What the variable says it holds. Decides which calls compile.
+      code: |
+        Account account = ...;
+    b:
+      term: Actual class
+      text: What the object really is. Decides which version runs.
+      code: |
+        ... = new SavingsAccount(500.00);
+    difference: >-
+      The compiler only knows the declared type, so it allows only methods
+      every `Account` has. While the program runs, each call goes to the
+      object's own version.
+    check:
+      question: >-
+        `Account a = new CheckingAccount(100.00);` Does
+        `a.getFreeWithdrawalsLeft()` compile? Which `withdraw` does
+        `a.withdraw(10.00)` run?
+      answer: >-
+        It does not compile, because `Account` has no such method.
+        `a.withdraw(10.00)` runs `CheckingAccount`'s version.
+

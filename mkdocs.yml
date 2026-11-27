@@ -25,11 +25,6 @@ copyright: Copyright &copy; 2026 Evis Plaku - Course Materials
 # ===========================================================================
 draft_docs: |
   # Module 2, released one week at a time. Delete a week's lines to release it.
-  # Week 5 and the overview are released.
-  # week 7
-  02-designing-with-objects/inheritance.md
-  02-designing-with-objects/inheritance-hurts.md
-  02-designing-with-objects/seminar-7.md
   # week 8
   02-designing-with-objects/abstract-classes.md
   02-designing-with-objects/interfaces.md
@@ -163,10 +158,10 @@ nav:
       - L6.1 The Single Responsibility Principle: 02-designing-with-objects/one-job.md
       - L6.2 Enumerations: 02-designing-with-objects/enums.md
       - S6 Splitting what you built: 02-designing-with-objects/seminar-6.md
-  #     # week 7
-  #     - L7.1 Building on another class: 02-designing-with-objects/inheritance.md
-  #     - L7.2 When inheritance hurts: 02-designing-with-objects/inheritance-hurts.md
-  #     - S7 A family of things: 02-designing-with-objects/seminar-7.md
+      # week 7
+      - L7.1 Inheritance: 02-designing-with-objects/inheritance.md
+      - L7.2 Polymorphism: 02-designing-with-objects/polymorphism.md
+      - S7 A family of things: 02-designing-with-objects/seminar-7.md
   #     # week 8
   #     - L8.1 Promises a class must keep: 02-designing-with-objects/abstract-classes.md
   #     - L8.2 Many classes, one call: 02-designing-with-objects/interfaces.md

@@ -104,23 +104,23 @@ The same shape as Module 1. Four hours, split in two.
 
 <div class="grid cards locked" markdown>
 
--   :material-file-tree:{ .lg .middle } **Building on another class**
+-   :material-file-tree:{ .lg .middle } **Inheritance**
 
     ---
 
-    One object in two layers. `extends`, `super`, and why `protected` is usually the wrong answer.
+    Building one class on another. `extends`, `super`, overriding, and why the balance stays `private`.
 
     Opens in week 7.
     <!-- [:octicons-arrow-right-24: Lecture 1](inheritance.md) -->
 
--   :material-alert-outline:{ .lg .middle } **When inheritance hurts**
+-   :material-shape-outline:{ .lg .middle } **Polymorphism**
 
     ---
 
-    Overriding, `@Override`, and the subclass that compiles, looks sensible and breaks every caller.
+    One call, many behaviours. The promise every subclass must keep, and when to hold an object instead of extending it.
 
     Opens in week 7.
-    <!-- [:octicons-arrow-right-24: Lecture 2](inheritance-hurts.md) -->
+    <!-- [:octicons-arrow-right-24: Lecture 2](polymorphism.md) -->
 
 -   :material-laptop:{ .lg .middle } **A family of things**
 
@@ -135,7 +135,7 @@ The same shape as Module 1. Four hours, split in two.
 
     ---
 
-    The object in two layers, and the test a subclass has to pass.
+    Employees, products, and the promise a subclass has to keep.
 
     Slides open in week 7.
 

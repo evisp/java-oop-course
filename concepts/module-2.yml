@@ -7,6 +7,7 @@ page: key-concepts/module-2.md
 weeks:
   5: Objects working together
   6: One job each
+  7: Building on what exists
 
 concepts:
 
@@ -253,3 +254,145 @@ concepts:
       }
       AccountType.valueOf("CRYPTO");   // IllegalArgumentException
     related: [enum, enum-constant]
+
+  - id: inheritance
+    term: Inheritance
+    week: 7
+    lecture: 02-designing-with-objects/inheritance.md
+    source: L7.1 Inheritance
+    definition: >-
+      Building a class on top of an existing one. The subclass has everything
+      the superclass has, adds what it needs, and overrides what it does
+      differently. The relationship reads as is-a: a current account is an
+      account.
+    example: |
+      public class CheckingAccount extends Account {
+
+          private int withdrawalsThisMonth;   // only this kind has it
+      }
+    confused: >-
+      **Composition (has-a).** Inherit only when "is a" is true for
+      everything the parent promises. Otherwise hold the object in a field.
+    related: [super, overriding, composition, polymorphism]
+
+  - id: super
+    term: "`super`"
+    week: 7
+    lecture: 02-designing-with-objects/inheritance.md
+    source: L7.1 Inheritance
+    definition: >-
+      The superclass's part of this object. `super(...)` calls a superclass
+      constructor and must be the first statement of a subclass constructor;
+      `super.withdraw(...)` runs the superclass's version of a method.
+    example: |
+      public CheckingAccount(double openingBalance) {
+          super(AccountType.CHECKING, openingBalance);
+      }
+    confused: >-
+      **`this`**, which refers to the whole object. `super` reaches past the
+      subclass's own version to the one it inherited.
+    related: [inheritance, overriding]
+
+  - id: overriding
+    term: Overriding and `@Override`
+    week: 7
+    lecture: 02-designing-with-objects/inheritance.md
+    source: L7.1 Inheritance
+    definition: >-
+      A subclass writing its own version of an inherited method, with the
+      same name and the same parameters. `@Override` asks the compiler to
+      check that such a method really exists in the superclass.
+    example: |
+      @Override
+      public boolean withdraw(double amount) {
+          if (amount > 0 && getBalance() - amount < MINIMUM_BALANCE) {
+              return false;
+          }
+          return super.withdraw(amount);
+      }
+    confused: >-
+      **Overloading**: same name, different parameters. Without `@Override`, a
+      misspelt name or a wrong parameter becomes a new method nobody calls.
+    related: [super, polymorphism, final-method]
+
+  - id: final-method
+    term: "`protected` and `final` methods"
+    week: 7
+    lecture: 02-designing-with-objects/inheritance.md
+    source: L7.1 Inheritance
+    definition: >-
+      `protected` lets subclasses reach a member directly; fields should still
+      stay `private`, so the superclass keeps its rules. A `final` method
+      cannot be overridden, so every subclass uses the superclass's version.
+    example: |
+      private double balance;               // subclasses use the methods
+
+      public final void deposit(double amount) {
+          ...
+      }
+    related: [encapsulation, overriding]
+
+  - id: polymorphism
+    term: Polymorphism
+    week: 7
+    lecture: 02-designing-with-objects/polymorphism.md
+    source: L7.2 Polymorphism
+    definition: >-
+      One call doing different things depending on the object that receives
+      it. Code written against a superclass works with every subclass,
+      including ones written later.
+    example: |
+      for (Account account : accounts) {
+          boolean done = account.withdraw(950.00);   // each its own rule
+      }
+    related: [declared-type, overriding, liskov]
+
+  - id: declared-type
+    term: Declared type and actual class
+    week: 7
+    lecture: 02-designing-with-objects/polymorphism.md
+    source: L7.2 Polymorphism
+    definition: >-
+      The declared type of a variable decides which methods you may call; the
+      compiler checks that. The actual class of the object decides which
+      version runs, while the program runs.
+    example: |
+      Account account = new SavingsAccount(500.00);
+      account.withdraw(450.00);   // SavingsAccount's version: false
+      // account.getFreeWithdrawalsLeft();   does not compile
+    confused: >-
+      **Casting**, which only changes what the compiler lets you call, and
+      fails while the program runs if the object is of another class.
+    related: [polymorphism, reference]
+
+  - id: liskov
+    term: Liskov substitution principle
+    week: 7
+    lecture: 02-designing-with-objects/polymorphism.md
+    source: L7.2 Polymorphism
+    definition: >-
+      A subclass must keep every promise its superclass made, so it can be
+      used anywhere the superclass is expected without the caller noticing.
+      Stated by Barbara Liskov in 1987.
+    example: |
+      // Account promises: true and the money moved, or false and nothing did.
+      // A term deposit keeps it by returning false, and never by throwing.
+      return false;
+    related: [polymorphism, inheritance]
+
+  - id: composition
+    term: Composition (has-a)
+    week: 7
+    lecture: 02-designing-with-objects/polymorphism.md
+    source: L7.2 Polymorphism
+    definition: >-
+      Building a class by holding other objects in its fields instead of
+      extending their class. The class decides which operations to offer, so
+      callers cannot go around its rules.
+    example: |
+      public class Customer {
+          private final List<Account> accounts = new ArrayList<>();
+      }
+      // not: public class CustomerAsList extends ArrayList<Account>
+    related: [has-a, inheritance, encapsulation]
+

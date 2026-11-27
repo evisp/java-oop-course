@@ -1,6 +1,6 @@
 # Promises a class must keep
 
-<p class="meta"><span class="badge">50 minutes</span><span class="badge">Week 8, session 1</span><span class="badge badge--accent">Needs: When inheritance hurts</span><a class="badge badge--link" href="https://github.com/evisp/java-oop-lectures/tree/main/week-08-abstraction">Lecture code</a></p>
+<p class="meta"><span class="badge">50 minutes</span><span class="badge">Week 8, session 1</span><span class="badge badge--accent">Needs: Polymorphism</span><a class="badge badge--link" href="https://github.com/evisp/java-oop-lectures/tree/main/week-08-abstraction">Lecture code</a></p>
 
 By the end of this page you can stop a class from being built directly, declare a method that every subclass is forced to answer, and explain why that turns a bug somebody finds in production into an error you cannot get past.
 

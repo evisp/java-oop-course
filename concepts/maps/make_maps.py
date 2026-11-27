@@ -79,7 +79,13 @@ open(OUT + 'module-1.svg', 'w').write(svg(
     'make up encapsulation, which protects the invariant. final fixes a field once.', m1))
 
 # ---------------------------------------------------------------- module 2
-W = 200
+def svg_wide(*args):
+    # Wider than the page on a phone: keep the text readable and let the
+    # map scroll sideways instead of shrinking.
+    return svg(*args).replace('<svg ', '<svg style="min-width: 760px" ', 1)
+
+
+W = 205
 
 
 def col_label(x, text, week, kc):
@@ -87,42 +93,60 @@ def col_label(x, text, week, kc):
             f'<text x="{x + W}" y="22" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-muted)">{escape(week)}</text></g>')
 
 
-A, B, C = 20, 260, 500
+def down(ids, x, y_from, y_to, text):
+    return edge(ids, [(x + W / 2, y_from + H), (x + W / 2, y_to - 2)], text,
+                x + W / 2 + 8, y_from + H + 22, 'start')
+
+
+A, B, C, D = 20, 255, 490, 735
 ya = [44, 124, 204, 294, 374]
 m2 = [
     col_label(A, 'Who does the work', 'weeks 5-6', 'responsibility'),
     col_label(B, 'Same or not', 'week 5', 'equality'),
     col_label(C, 'A fixed set of values', 'week 6', 'enum'),
+    col_label(D, 'Building on a class', 'week 7', 'inheritance'),
     # column A
-    edge('srp responsibility', [(A + 100, ya[0] + H), (A + 100, ya[1] - 2)], 'one per class', A + 108, ya[0] + H + 22, 'start'),
-    edge('responsibility delegation', [(A + 100, ya[1] + H), (A + 100, ya[2] - 2)], 'others ask the owner', A + 108, ya[1] + H + 22, 'start'),
-    edge('separation model-ui', [(A + 100, ya[3] + H), (A + 100, ya[4] - 2)], 'splits a program into', A + 108, ya[3] + H + 22, 'start'),
+    down('srp responsibility', A, ya[0], ya[1], 'one per class'),
+    down('responsibility delegation', A, ya[1], ya[2], 'others ask the owner'),
+    down('separation model-ui', A, ya[3], ya[4], 'splits a program'),
     node('srp', A, ya[0], 'Single Responsibility', 'one reason to change', w=W, accent=True),
     node('responsibility', A, ya[1], 'Responsibility', 'a job a class owns', w=W),
     node('delegation', A, ya[2], 'Delegation', 'ask, do not reach in', w=W),
     node('separation', A, ya[3], 'Separation of concerns', 'rules apart from talk', w=W),
     node('model-ui', A, ya[4], 'Model and user interface', 'decides / talks', w=W),
     # column B
-    edge('value-entity equality', [(B + 100, 44 + H), (B + 100, 124 - 2)], 'decides the rule of', B + 108, 44 + H + 22, 'start'),
-    edge('equality hashcode', [(B + 100, 124 + H), (B + 100, 204 - 2)], 'must agree with', B + 108, 124 + H + 22, 'start'),
-    edge('identity equality', [(B + W, 316), (B + W + 14, 316), (B + W + 14, 146), (B + W + 2, 146)], 'implies', B + W + 10, 274, 'end'),
+    down('value-entity equality', B, 44, 124, 'decides the rule'),
+    down('equality hashcode', B, 124, 204, 'must agree with'),
+    edge('identity equality', [(B + W, 316), (B + W + 12, 316), (B + W + 12, 146), (B + W + 2, 146)], 'implies', B + W + 8, 274, 'end'),
     node('value-entity', B, 44, 'Value and entity', 'which fields decide', w=W),
     node('equality', B, 124, 'Equality', 'equals(): same thing', w=W, accent=True),
     node('hashcode', B, 204, 'Hash code', 'hashCode(), the bucket', w=W),
     node('identity', B, 294, 'Identity', '==: same object', w=W),
     # column C
-    edge('enum type-safety', [(C + 100, 124), (C + 100, 44 + H + 2)], 'gives', C + 108, 44 + H + 22, 'start'),
-    edge('enum enum-constant', [(C + 100, 124 + H), (C + 100, 204 - 2)], 'lists every', C + 108, 124 + H + 22, 'start'),
-    edge('enum-constant switch-expression', [(C + 100, 204 + H), (C + 100, 284 - 2)], 'all covered by', C + 108, 204 + H + 22, 'start'),
+    edge('enum type-safety', [(C + W / 2, 124), (C + W / 2, 44 + H + 2)], 'gives', C + W / 2 + 8, 44 + H + 22, 'start'),
+    down('enum enum-constant', C, 124, 204, 'lists every'),
+    down('enum-constant switch-expression', C, 204, 284, 'all covered by'),
     node('type-safety', C, 44, 'Type safety', 'typos do not compile', w=W),
     node('enum', C, 124, 'Enumeration', 'enum: a fixed list', w=W, accent=True),
     node('enum-constant', C, 204, 'Enum constant', 'an object, made once', w=W),
     node('switch-expression', C, 284, 'Switch expression', 'covers every case', w=W),
+    # column D
+    down('inheritance overriding', D, 44, 124, 'allows'),
+    down('overriding polymorphism', D, 124, 204, 'makes possible'),
+    down('polymorphism liskov', D, 204, 284, 'safe only with'),
+    edge('composition inheritance', [(D + W, 396), (D + W + 12, 396), (D + W + 12, 66), (D + W + 2, 66)], 'instead of', D + W + 8, 356, 'end'),
+    node('inheritance', D, 44, 'Inheritance', 'is-a: extends', w=W, accent=True),
+    node('overriding', D, 124, 'Overriding', "the subclass's version", w=W),
+    node('polymorphism', D, 204, 'Polymorphism', 'one call, own version', w=W),
+    node('liskov', D, 284, 'Liskov substitution', "keep the parent's promise", w=W),
+    node('composition', D, 374, 'Composition', 'has-a: hold, not extend', w=W),
 ]
-open(OUT + 'module-2.svg', 'w').write(svg(
-    720, 430, 'How the Module 2 concepts connect',
-    'Three groups. Who does the work: the Single Responsibility Principle gives each class one responsibility, and '
+open(OUT + 'module-2.svg', 'w').write(svg_wide(
+    960, 430, 'How the Module 2 concepts connect',
+    'Four groups. Who does the work: the Single Responsibility Principle gives each class one responsibility, and '
     'other objects reach it through delegation; separation of concerns splits a program into a model and a user interface. '
     'Same or not: value and entity decide the rule of equality, equality must agree with the hash code, and identity implies equality. '
-    'A fixed set of values: an enumeration gives type safety and lists every enum constant, which a switch expression must cover.', m2))
+    'A fixed set of values: an enumeration gives type safety and lists every enum constant, which a switch expression must cover. '
+    'Building on a class: inheritance lets a subclass override methods, overriding makes polymorphism possible, polymorphism is safe '
+    'only with the Liskov substitution principle, and composition is the alternative to inheritance.', m2))
 print('maps written')

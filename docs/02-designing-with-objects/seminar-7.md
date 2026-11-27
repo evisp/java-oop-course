@@ -1,6 +1,6 @@
 # Seminar 7. A family of things
 
-<p class="meta"><span class="badge">2 hours</span><span class="badge">Week 7 seminar</span><span class="badge badge--accent">Follows: Building on another class, When inheritance hurts</span></p>
+<p class="meta"><span class="badge">2 hours</span><span class="badge">Week 7 seminar</span><span class="badge badge--accent">Follows: Inheritance, Polymorphism</span></p>
 
 By the end of this session `Student` and `Professor` are built on a shared parent, and you have written one subclass that breaks its callers and worked out why.
 
@@ -35,7 +35,7 @@ Fifty minutes.
 ### The parent
 
 ```java
-public abstract class Person {
+public class Person {
 
     private final String id;
     private String name;
@@ -44,7 +44,7 @@ public abstract class Person {
     protected Person(String idPrefix, String name) { ... }
 ```
 
-Make it `abstract` now rather than later. There is no such thing as a person at this university who is neither a student nor a member of staff.
+Leave it a normal class for now. There is no such thing as a person at this university who is neither a student nor a member of staff, and next week gives you a way to say so.
 
 What goes in `Person`: the id, the name, the list, `getCourses()` returning a copy, `totalCredits()`, `getCourseCount()`, `equals` and `hashCode` on the id.
 
@@ -78,15 +78,18 @@ The common part: refuse nonsense, refuse duplicates, add. Then each subclass doe
 
 `Professor` is the same shape with four as the limit. Write both, then say out loud what `super.register` is doing and why neither subclass touches the list.
 
-### The abstract method
+### A method each subclass answers
 
-Each subclass has something the other does not, which is what you wrote down in the warm-up. Pick one and make it an abstract method on `Person`:
+Each subclass has something the other does not, which is what you wrote down in the warm-up. Give `Person` a method that asks for it, and override it in both subclasses with `@Override`:
 
 ```java
-    public abstract String getRole();
+    // In Person
+    public String getRole() {
+        return "Person";
+    }
 ```
 
-A student returns its level's label. A professor returns its title or department. Nothing in `Person` guesses.
+A student returns its level's label. A professor returns its title or department. The version in `Person` has nothing true to say, so it returns a placeholder. Keep that in mind for next week.
 
 ### One loop
 
@@ -104,7 +107,7 @@ for (Person person : everybody) {
 }
 ```
 
-No `if`, no `instanceof`, no `getType`. If you need any of those, the abstract method is in the wrong place.
+No `if`, no `instanceof`, no `getType`. If you need any of those, the method that differs is in the wrong place.
 
 ---
 
@@ -181,17 +184,17 @@ git push
 
 ## Before you leave
 
-- [ ] `Person` is abstract and holds the id, the name and the course list
+- [ ] `Person` holds the id, the name and the course list
 - [ ] The list is private and neither subclass reaches it
 - [ ] `Student.register` and `Professor.register` call `super.register`
-- [ ] One abstract method on `Person` that both subclasses answer
+- [ ] `getRole` overridden in both subclasses, with `@Override`
 - [ ] One loop over a `List<Person>` with no `instanceof` in it
 - [ ] `VisitingLecturer` written, run, and your four answers written down
 - [ ] `BreakIt` scores zero
 
 ## Going further
 
-**Make the limit abstract instead.** Delete `register` from both subclasses and give `Person` an abstract `maxCourses()` that the common `register` calls. Both designs work. Write down which one you would hand to somebody else and why.
+**Make the limit a method instead.** Delete `register` from both subclasses, give `Person` a `maxCourses()` method that each subclass overrides, and have the common `register` call it. Both designs work. Write down which one you would hand to somebody else and why, and what the version of `maxCourses()` in `Person` should return.
 
 **Department.** Give it a `List<Professor>` and a `totalTeachingLoad()` that asks each professor, who asks each course. Three levels, and no level reaching past the next one.
 
