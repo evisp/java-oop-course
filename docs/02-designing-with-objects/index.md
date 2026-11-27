@@ -55,13 +55,13 @@ The same shape as Module 1. Four hours, split in two.
 
     The transfer with nowhere to live, and two objects that are one account.
 
-    Slides open in week 5.
+    [:octicons-arrow-right-24: Download PDF](../assets/slides/week-05-objects-together.pdf)
 
 </div>
 
 ## Week 6. One job each
 
-<div class="grid cards locked" markdown>
+<div class="grid cards" markdown>
 
 -   :material-scissors-cutting:{ .lg .middle } **The Single Responsibility Principle**
 
@@ -69,8 +69,7 @@ The same shape as Module 1. Four hours, split in two.
 
     One class, one reason to change. Separating the bank, which decides, from the console, which talks.
 
-    Opens in week 6.
-    <!-- [:octicons-arrow-right-24: Lecture 1](one-job.md) -->
+    [:octicons-arrow-right-24: Lecture 1](one-job.md)
 
 -   :material-format-list-checks:{ .lg .middle } **Enumerations**
 
@@ -78,8 +77,7 @@ The same shape as Module 1. Four hours, split in two.
 
     A fixed set of values the compiler checks. Account types that carry their own data, and a rule that still needs a switch.
 
-    Opens in week 6.
-    <!-- [:octicons-arrow-right-24: Lecture 2](enums.md) -->
+    [:octicons-arrow-right-24: Lecture 2](enums.md)
 
 -   :material-laptop:{ .lg .middle } **Splitting what you built**
 
@@ -87,8 +85,7 @@ The same shape as Module 1. Four hours, split in two.
 
     Take the printing out of your own classes, then find the strings that should have been an enum.
 
-    Opens in week 6.
-    <!-- [:octicons-arrow-right-24: Seminar](seminar-6.md) -->
+    [:octicons-arrow-right-24: Seminar](seminar-6.md)
 
 -   :material-file-document-outline:{ .lg .middle } **Week 6 slides**
 
@@ -96,13 +93,13 @@ The same shape as Module 1. Four hours, split in two.
 
     A café with one person doing every job, and an order slip with boxes to tick.
 
-    Slides open in week 6.
+    [:octicons-arrow-right-24: Download PDF](../assets/slides/week-06-one-job-each.pdf)
 
 </div>
 
 ## Week 7. A family of things
 
-<div class="grid cards locked" markdown>
+<div class="grid cards" markdown>
 
 -   :material-file-tree:{ .lg .middle } **Inheritance**
 
@@ -110,8 +107,7 @@ The same shape as Module 1. Four hours, split in two.
 
     Building one class on another. `extends`, `super`, overriding, and why the balance stays `private`.
 
-    Opens in week 7.
-    <!-- [:octicons-arrow-right-24: Lecture 1](inheritance.md) -->
+    [:octicons-arrow-right-24: Lecture 1](inheritance.md)
 
 -   :material-shape-outline:{ .lg .middle } **Polymorphism**
 
@@ -119,8 +115,7 @@ The same shape as Module 1. Four hours, split in two.
 
     One call, many behaviours. The promise every subclass must keep, and when to hold an object instead of extending it.
 
-    Opens in week 7.
-    <!-- [:octicons-arrow-right-24: Lecture 2](polymorphism.md) -->
+    [:octicons-arrow-right-24: Lecture 2](polymorphism.md)
 
 -   :material-laptop:{ .lg .middle } **A family of things**
 
@@ -128,8 +123,7 @@ The same shape as Module 1. Four hours, split in two.
 
     Students and lecturers are both people. Find the thing in your design that looks like inheritance and is not.
 
-    Opens in week 7.
-    <!-- [:octicons-arrow-right-24: Seminar](seminar-7.md) -->
+    [:octicons-arrow-right-24: Seminar](seminar-7.md)
 
 -   :material-file-document-outline:{ .lg .middle } **Week 7 slides**
 
@@ -137,7 +131,7 @@ The same shape as Module 1. Four hours, split in two.
 
     Employees, products, and the promise a subclass has to keep.
 
-    Slides open in week 7.
+    [:octicons-arrow-right-24: Download PDF](../assets/slides/week-07-building-on-what-exists.pdf)
 
 </div>
 
