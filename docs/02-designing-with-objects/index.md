@@ -145,40 +145,37 @@ Every week adds to the same bank from the lectures.
 
 ## Week 8. Abstract classes and interfaces
 
-<div class="grid cards locked" markdown>
+<div class="grid cards" markdown>
 
 -   :material-shape-outline:{ .lg .middle } **Abstract Classes**
 
     ---
 
-    A class you cannot create on its own, and methods every subclass must write.
+    A class nobody creates on its own, a question every subclass must answer, and steps the parent writes once.
 
-    Opens in week 8.
-    <!-- [:octicons-arrow-right-24: Lecture 1](abstract-classes.md) -->
+    [:octicons-arrow-right-24: Lecture 1](abstract-classes.md)
 
 -   :material-call-split:{ .lg .middle } **Interfaces**
 
     ---
 
-    A promise that unrelated classes can share. Why `List` is on the left and `ArrayList` on the right.
+    A contract that unrelated classes can share, and how Java knows which comes first when it sorts.
 
-    Opens in week 8.
-    <!-- [:octicons-arrow-right-24: Lecture 2](interfaces.md) -->
+    [:octicons-arrow-right-24: Lecture 2](interfaces.md)
 
 -   :material-laptop:{ .lg .middle } **Many kinds, one loop**
 
     ---
 
-    One loop over a mixed list of your own objects.
+    Finish `Person`, give your classes two contracts, and rank students two ways.
 
-    Opens in week 8.
-    <!-- [:octicons-arrow-right-24: Seminar](seminar-8.md) -->
+    [:octicons-arrow-right-24: Seminar](seminar-8.md)
 
 -   :material-file-document-outline:{ .lg .middle } **Week 8 slides**
 
     ---
 
-    From one switch to one loop.
+    The payslip, the payment run, and the two orders.
 
     Slides open in week 8.
 

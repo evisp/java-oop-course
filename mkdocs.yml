@@ -24,11 +24,6 @@ copyright: Copyright &copy; 2026 Evis Plaku - Course Materials
 # it, including seminars that are not listed separately.
 # ===========================================================================
 draft_docs: |
-  # Module 2, released one week at a time. Delete a week's lines to release it.
-  # week 8
-  02-designing-with-objects/abstract-classes.md
-  02-designing-with-objects/interfaces.md
-  02-designing-with-objects/seminar-8.md
   # Modules 3 and 4
   03-robust-and-modern-java/
   04-building-an-application/
@@ -162,10 +157,10 @@ nav:
       - L7.1 Inheritance: 02-designing-with-objects/inheritance.md
       - L7.2 Polymorphism: 02-designing-with-objects/polymorphism.md
       - S7 A family of things: 02-designing-with-objects/seminar-7.md
-  #     # week 8
-  #     - L8.1 Promises a class must keep: 02-designing-with-objects/abstract-classes.md
-  #     - L8.2 Many classes, one call: 02-designing-with-objects/interfaces.md
-  #     - S8 Many kinds, one loop: 02-designing-with-objects/seminar-8.md
+      # week 8
+      - L8.1 Abstract Classes: 02-designing-with-objects/abstract-classes.md
+      - L8.2 Interfaces: 02-designing-with-objects/interfaces.md
+      - S8 Many kinds, one loop: 02-designing-with-objects/seminar-8.md
 
   # --- Module 3, weeks 9 to 12 ---------------------------------------------
   # - Robust and Modern Java:
