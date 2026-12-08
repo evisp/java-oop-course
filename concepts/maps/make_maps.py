@@ -82,10 +82,10 @@ open(OUT + 'module-1.svg', 'w').write(svg(
 def svg_wide(*args):
     # Wider than the page on a phone: keep the text readable and let the
     # map scroll sideways instead of shrinking.
-    return svg(*args).replace('<svg ', '<svg style="min-width: 760px" ', 1)
+    return svg(*args).replace('<svg ', '<svg style="min-width: 860px" ', 1)
 
 
-W = 205
+W = 180
 
 
 def col_label(x, text, week, kc):
@@ -98,13 +98,14 @@ def down(ids, x, y_from, y_to, text):
                 x + W / 2 + 8, y_from + H + 22, 'start')
 
 
-A, B, C, D = 20, 255, 490, 735
+A, B, C, D, E = 20, 220, 420, 620, 820
 ya = [44, 124, 204, 294, 374]
 m2 = [
     col_label(A, 'Who does the work', 'weeks 5-6', 'responsibility'),
     col_label(B, 'Same or not', 'week 5', 'equality'),
     col_label(C, 'A fixed set of values', 'week 6', 'enum'),
     col_label(D, 'Building on a class', 'week 7', 'inheritance'),
+    col_label(E, 'Gaps and contracts', 'week 8', 'abstract-class'),
     # column A
     down('srp responsibility', A, ya[0], ya[1], 'one per class'),
     down('responsibility delegation', A, ya[1], ya[2], 'others ask the owner'),
@@ -140,13 +141,26 @@ m2 = [
     node('polymorphism', D, 204, 'Polymorphism', 'one call, own version', w=W),
     node('liskov', D, 284, 'Liskov substitution', "keep the parent's promise", w=W),
     node('composition', D, 374, 'Composition', 'has-a: hold, not extend', w=W),
+    # column E
+    down('abstract-class abstract-method', E, 44, 124, 'declares'),
+    down('abstract-method template-method', E, 124, 204, 'called by'),
+    down('interface comparable', E, 294, 374, 'one from Java'),
+    down('comparable comparator', E, 374, 454, 'other orders'),
+    node('abstract-class', E, 44, 'Abstract class', 'never created alone', w=W, accent=True),
+    node('abstract-method', E, 124, 'Abstract method', 'every subclass answers', w=W),
+    node('template-method', E, 204, 'Template method', 'final steps, open gaps', w=W),
+    node('interface', E, 294, 'Interface', 'a contract: implements', w=W, accent=True),
+    node('comparable', E, 374, 'Comparable', 'its own order', w=W, mono=True),
+    node('comparator', E, 454, 'Comparator', 'an order from outside', w=W, mono=True),
 ]
 open(OUT + 'module-2.svg', 'w').write(svg_wide(
-    960, 430, 'How the Module 2 concepts connect',
-    'Four groups. Who does the work: the Single Responsibility Principle gives each class one responsibility, and '
+    1020, 518, 'How the Module 2 concepts connect',
+    'Five groups. Who does the work: the Single Responsibility Principle gives each class one responsibility, and '
     'other objects reach it through delegation; separation of concerns splits a program into a model and a user interface. '
     'Same or not: value and entity decide the rule of equality, equality must agree with the hash code, and identity implies equality. '
     'A fixed set of values: an enumeration gives type safety and lists every enum constant, which a switch expression must cover. '
     'Building on a class: inheritance lets a subclass override methods, overriding makes polymorphism possible, polymorphism is safe '
-    'only with the Liskov substitution principle, and composition is the alternative to inheritance.', m2))
+    'only with the Liskov substitution principle, and composition is the alternative to inheritance. '
+    'Gaps and contracts: an abstract class declares abstract methods, which a template method calls; an interface is a contract, '
+    'Comparable is one from Java that gives a class its own order, and a Comparator supplies other orders.', m2))
 print('maps written')

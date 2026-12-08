@@ -433,3 +433,88 @@ pairs:
         It does not compile, because `Account` has no such method.
         `a.withdraw(10.00)` runs `CheckingAccount`'s version.
 
+  - id: abstract-hook
+    title: Abstract method and hook
+    module: module-2
+    lecture: 02-designing-with-objects/abstract-classes.md
+    source: L8.1 Abstract Classes
+    a:
+      term: Abstract method
+      text: No body. Every concrete subclass must write it.
+      code: |
+        protected abstract boolean
+                allowsWithdrawal(double total);
+    b:
+      term: Hook
+      text: A body with a sensible default. A subclass may override it.
+      code: |
+        protected double feeFor(double amount) {
+            return 0.00;
+        }
+    difference: >-
+      Ask whether one answer is right for every kind. If it is, write it as a
+      hook. If it is not, leave the method abstract, and the compiler makes
+      every subclass answer.
+    check:
+      question: >-
+        A new `StudentAccount` writes only its constructors. Does the compiler
+        complain about `allowsWithdrawal`, `feeFor`, or both?
+      answer: >-
+        Only `allowsWithdrawal`, which is abstract. `feeFor` already has a
+        body, so the student account simply charges no fee.
+
+  - id: abstract-interface
+    title: Abstract class and interface
+    module: module-2
+    lecture: 02-designing-with-objects/interfaces.md
+    source: L8.2 Interfaces
+    a:
+      term: Abstract class
+      text: A family's shared parent, with fields, constructors and code. A class extends only one.
+      code: |
+        public abstract class Account
+    b:
+      term: Interface
+      text: A contract that any class can keep, whatever its family. A class implements as many as it needs.
+      code: |
+        public class Bank implements HasBalance
+    difference: >-
+      Use an abstract class when classes are kinds of one thing and share
+      state and code. Use an interface when different kinds of thing must
+      answer the same questions. `Account` is both.
+    check:
+      question: >-
+        `Customer` and `Bank` both need `getLabel()` and `getBalance()`. Why
+        not give them an abstract parent instead?
+      answer: >-
+        They share no fields and no code, only the two questions, and a
+        customer is not a kind of bank. A parent would claim an is-a that is
+        false, and use up the one parent each class may have.
+
+  - id: comparable-comparator
+    title: "`Comparable` and `Comparator`"
+    module: module-2
+    lecture: 02-designing-with-objects/interfaces.md
+    source: L8.2 Interfaces
+    a:
+      term: "`Comparable`"
+      text: The class's own order. One per class, written inside it.
+      code: |
+        Collections.sort(accounts);
+    b:
+      term: "`Comparator`"
+      text: An order brought from outside, in a class of its own. As many as you need.
+      code: |
+        accounts.sort(new ByAccountNumber());
+    difference: >-
+      Put an order in the class when it is part of what the objects are.
+      An order somebody wants for one report, such as alphabetical, is a
+      comparator.
+    check:
+      question: >-
+        Two accounts each hold 500.00 EUR. Without the account-number
+        tiebreaker, what does `compareTo` return, and how can that lose an
+        account?
+      answer: >-
+        Zero. A sorted collection such as `TreeSet` treats zero as "the same
+        element" and keeps only one of the two.

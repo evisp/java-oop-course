@@ -1,6 +1,6 @@
 # Key Concepts, Module 2. Same fields as module-1.yml.
-# Add weeks 7 and 8 here when their lectures are written. Cards for a
-# lecture that is still in draft_docs stay hidden on the public site.
+# Cards for a lecture that is still in draft_docs stay hidden on the
+# public site.
 
 module: module-2
 page: key-concepts/module-2.md
@@ -8,6 +8,7 @@ weeks:
   5: Objects working together
   6: One job each
   7: Building on what exists
+  8: Gaps and contracts
 
 concepts:
 
@@ -396,3 +397,149 @@ concepts:
       // not: public class CustomerAsList extends ArrayList<Account>
     related: [has-a, inheritance, encapsulation]
 
+  - id: abstract-class
+    term: Abstract class
+    week: 8
+    lecture: 02-designing-with-objects/abstract-classes.md
+    source: L8.1 Abstract Classes
+    definition: >-
+      A class marked `abstract`, which exists to be extended. It can have
+      fields, constructors and methods, but `new` cannot create one: every
+      object of it is really an object of one of its subclasses.
+    example: |
+      public abstract class Account { ... }
+
+      Account a = new SavingsAccount(500.00);   // fine
+      // new Account(...)   does not compile
+    confused: >-
+      **Interface.** A contract with no fields and no constructors. A class
+      can implement many interfaces, but it extends only one class.
+    related: [abstract-method, template-method, interface, inheritance]
+
+  - id: abstract-method
+    term: Abstract method
+    week: 8
+    lecture: 02-designing-with-objects/abstract-classes.md
+    source: L8.1 Abstract Classes
+    definition: >-
+      A method marked `abstract`, with no body: a question the class asks and
+      does not answer. Every concrete subclass must override it, and the
+      compiler checks that each one does.
+    example: |
+      // In Account
+      protected abstract boolean allowsWithdrawal(double total);
+
+      // In TermDepositAccount
+      @Override
+      protected boolean allowsWithdrawal(double total) {
+          return false;
+      }
+    confused: >-
+      **A method that returns a made-up default**, such as 0. A subclass that
+      forgets to override it still compiles, and quietly uses the default.
+    related: [abstract-class, template-method, hook, overriding]
+
+  - id: template-method
+    term: Template method
+    week: 8
+    lecture: 02-designing-with-objects/abstract-classes.md
+    source: L8.1 Abstract Classes
+    definition: >-
+      A `final` method that fixes the steps of a job and calls other methods
+      for the parts that differ. Subclasses fill in the gaps and cannot
+      change the steps.
+    example: |
+      public final boolean withdraw(double amount) {
+          ...
+          double total = amount + feeFor(amount);     // hook
+          ...
+          if (!allowsWithdrawal(total)) {             // abstract
+              return false;
+          }
+          balance -= total;
+          recordWithdrawal();                         // hook
+          return true;
+      }
+    related: [abstract-method, hook, final-method]
+
+  - id: hook
+    term: Hook
+    week: 8
+    lecture: 02-designing-with-objects/abstract-classes.md
+    source: L8.1 Abstract Classes
+    definition: >-
+      An ordinary method with a sensible default, which a template method
+      calls. A subclass may override it when it has something to add, and
+      most never mention it.
+    example: |
+      // In Account: no fee unless a subclass says otherwise
+      protected double feeFor(double amount) {
+          return 0.00;
+      }
+    confused: >-
+      **Abstract method.** Every subclass must write an abstract method. A
+      hook is optional.
+    related: [template-method, abstract-method, overriding]
+
+  - id: interface
+    term: Interface
+    week: 8
+    lecture: 02-designing-with-objects/interfaces.md
+    source: L8.2 Interfaces
+    definition: >-
+      A named set of methods that a class promises to provide, with no fields
+      that hold state. A class implements any number of interfaces, and code
+      written against one works with every class that keeps it.
+    example: |
+      public interface HasBalance {
+          String getLabel();
+          double getBalance();
+      }
+
+      public class Customer implements HasBalance { ... }
+    confused: >-
+      **Abstract class.** It can hold fields and code for its subclasses, but
+      a class can extend only one.
+    related: [abstract-class, comparable, polymorphism, declared-type]
+
+  - id: comparable
+    term: "`Comparable` and natural ordering"
+    week: 8
+    lecture: 02-designing-with-objects/interfaces.md
+    source: L8.2 Interfaces
+    definition: >-
+      The one order a class defines for its own objects, by implementing
+      `Comparable<T>`. `compareTo` answers with a negative number, zero or a
+      positive number, and `Collections.sort(list)` uses it.
+    example: |
+      public int compareTo(Account other) {
+          int byBalance = Double.compare(balance, other.balance);
+          if (byBalance != 0) {
+              return byBalance;
+          }
+          return accountNumber.compareTo(other.accountNumber);
+      }
+    confused: >-
+      **Subtracting**, as in `(int) (balance - other.balance)`. The cast drops
+      the fraction, so 2000.00 and 1999.60 compare as equal.
+    related: [comparator, interface, equality]
+
+  - id: comparator
+    term: "`Comparator`"
+    week: 8
+    lecture: 02-designing-with-objects/interfaces.md
+    source: L8.2 Interfaces
+    definition: >-
+      An object that compares two others, for an order that is not part of
+      the class itself. A class has one natural order and any number of
+      comparators, and `list.sort(comparator)` uses one.
+    example: |
+      public class ByAccountNumber implements Comparator<Account> {
+          public int compare(Account first, Account second) {
+              return first.getAccountNumber()
+                      .compareTo(second.getAccountNumber());
+          }
+      }
+
+      accounts.sort(new ByAccountNumber());
+    related: [comparable, interface]
