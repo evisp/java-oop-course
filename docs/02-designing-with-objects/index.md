@@ -177,7 +177,7 @@ Every week adds to the same bank from the lectures.
 
     The payslip, the payment run, and the two orders.
 
-    Slides open in week 8.
+    [:octicons-arrow-right-24: Download PDF](../assets/slides/week-08-gaps-and-contracts.pdf)
 
 </div>
 
