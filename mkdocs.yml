@@ -204,6 +204,11 @@ nav:
       - Designing with Objects: key-concepts/module-2.md
       - Commonly confused: key-concepts/commonly-confused.md
 
+  - Build It Yourself:
+      - Overview: build-it-yourself/index.md
+      - Block 1 · Collections: build-it-yourself/block-1.md
+      - Block 2 · Inheritance and polymorphism: build-it-yourself/block-2.md
+
 markdown_extensions:
   - abbr
   - admonition
