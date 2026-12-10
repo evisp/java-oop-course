@@ -1,0 +1,3033 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learn Java object-oriented programming by building. Course materials for University Metropolitan Tirana.">
+      
+      
+        <meta name="author" content="evisp">
+      
+      
+        <link rel="canonical" href="https://evisp.github.io/java-oop-course/02-designing-with-objects/abstract-classes/">
+      
+      
+        <link rel="prev" href="../seminar-7/">
+      
+      
+        <link rel="next" href="../interfaces/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>L8.1 Abstract Classes - Java OOP Course</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/custom.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/key-concepts.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/projects.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#abstract-classes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Java OOP Course" class="md-header__button md-logo" aria-label="Java OOP Course" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Java OOP Course
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              L8.1 Abstract Classes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/evisp/java-oop-course" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    evisp/java-oop-course
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../roadmap/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Roadmap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../00-tools/" class="md-tabs__link">
+          
+  
+  
+  Tools
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../01-objects-and-state/" class="md-tabs__link">
+          
+  
+  
+  Objects and State
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Designing with Objects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+  Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../key-concepts/" class="md-tabs__link">
+          
+  
+  
+  Key Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../build-it-yourself/" class="md-tabs__link">
+          
+  
+  
+  Build It Yourself
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Java OOP Course" class="md-nav__button md-logo" aria-label="Java OOP Course" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Java OOP Course
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/evisp/java-oop-course" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    evisp/java-oop-course
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-tools/java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-tools/eclipse-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install Eclipse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-tools/git-github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git and GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objects and State
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Objects and State
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/university-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference, the university system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/thinking-in-things/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1.1 Thinking in things
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/why-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1.2 Why objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/seminar-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 Setting up and designing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/first-class/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L2.1 Your first class
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L2.2 What a variable really holds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/seminar-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 Your first classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/objects-that-refuse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L3.1 Objects that refuse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/what-belongs-to-whom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L3.2 What belongs to whom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/seminar-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 Making them refuse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/many-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L4.1 Many objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/owning-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L4.2 Objects that own other objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/seminar-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 Connecting the system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designing with Objects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Designing with Objects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../working-together/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L5.1 Object Collaboration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../telling-apart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L5.2 Object Equality
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seminar-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 Making them work together
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../one-job/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L6.1 The Single Responsibility Principle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L6.2 Enumerations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seminar-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 Splitting what you built
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inheritance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L7.1 Inheritance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polymorphism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L7.2 Polymorphism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seminar-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 A family of things
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L8.1 Abstract Classes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L8.1 Abstract Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-the-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building the idea
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Building the idea">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-kind-that-never-exists-by-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A kind that never exists by itself
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-question-with-no-general-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A question with no general answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#steps-written-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steps written once
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-our-bank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In our bank
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="In our bank">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-week-7-left-us" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where week 7 left us
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-word" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One word
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-question-every-account-must-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The question every account must answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-steps-written-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The steps, written once
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#three-short-subclasses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three short subclasses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-version-that-cannot-be-written" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The version that cannot be written
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-bigger-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The bigger picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../interfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L8.2 Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seminar-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 Many kinds, one loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/ideas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project ideas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/project-card/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project card
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/sprint-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Key Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../key-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../key-concepts/module-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objects and State
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../key-concepts/module-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designing with Objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../key-concepts/commonly-confused/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commonly confused
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build It Yourself
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build It Yourself
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build-it-yourself/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build-it-yourself/block-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Block 1 · Collections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build-it-yourself/block-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Block 2 · Inheritance and polymorphism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-the-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building the idea
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Building the idea">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-kind-that-never-exists-by-itself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A kind that never exists by itself
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-question-with-no-general-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A question with no general answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#steps-written-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steps written once
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-our-bank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In our bank
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="In our bank">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-week-7-left-us" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where week 7 left us
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-word" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One word
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-question-every-account-must-answer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The question every account must answer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-steps-written-once" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The steps, written once
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#three-short-subclasses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three short subclasses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-version-that-cannot-be-written" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The version that cannot be written
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Running it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-bigger-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The bigger picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Designing with Objects
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="abstract-classes">Abstract Classes<a class="headerlink" href="#abstract-classes" title="Link to this section">&para;</a></h1>
+<p><em>Classes that are deliberately incomplete</em></p>
+<p class="meta"><span class="badge">50 minutes</span><span class="badge">Week 8, session 1</span><span class="badge badge--accent">Needs: Polymorphism</span><a class="badge badge--link" href="https://github.com/evisp/java-oop-lectures/tree/main/week-08-abstraction">Lecture code</a></p>
+
+<p><strong>What you will learn</strong></p>
+<ul>
+<li>How to mark a class that exists only to be built on, so that nobody can create it on its own</li>
+<li>How a parent makes every subclass answer a question, and lets the compiler check that each one did</li>
+<li>How a parent writes the steps of a job once and leaves only the gaps to its subclasses</li>
+</ul>
+<h2 id="the-problem">The problem<a class="headerlink" href="#the-problem" title="Link to this section">&para;</a></h2>
+<p>Go back to the software company in Tirana from last week. On the last day of every month its payroll runs, and every payslip goes through the same four steps: work out the gross pay, take off the income tax the company holds back, print the net amount, and record the payment in the company's books.</p>
+<p>The payroll program has a general <code>Employee</code> class and three kinds built on it: full-time, part-time and contractor. So that the payroll loop can ask any employee how much they are owed, <code>Employee</code> needs a pay method of its own. Somebody wrote one. It returns 0, because there is no rule for an employee of no particular kind.</p>
+<p>This year three things went wrong.</p>
+<ul>
+<li>Edsger Dijkstra joined in March. An HR assistant created him as a plain <code>Employee</code>, because the form allowed it. At the end of the month his payslip said 0.00 EUR.</li>
+<li>A new intern class was added for Margaret Hamilton. Its author wrote the constructor and forgot the pay rule. The program compiled, ran, and paid her the parent's 0.</li>
+<li>The contractor class printed its own payslips, its own way, and skipped the step that records the payment. The accountants found out in December.</li>
+</ul>
+<p>In the first two, the general part was asked a question it had no answer to, and it made one up. In the third, one kind of employee rewrote a procedure that should have been the same for everyone.</p>
+<p>How do we write a general part that cannot be used on its own, that makes every kind give its own answer, and that keeps the steps everyone shares out of reach?</p>
+<h2 id="building-the-idea">Building the idea<a class="headerlink" href="#building-the-idea" title="Link to this section">&para;</a></h2>
+<h3 id="a-kind-that-never-exists-by-itself">A kind that never exists by itself<a class="headerlink" href="#a-kind-that-never-exists-by-itself" title="Link to this section">&para;</a></h3>
+<p>Look at the people the company actually pays. Every one of them is full-time, part-time or a contractor. Nobody is just an employee.</p>
+<p><svg viewBox="0 0 520 212" role="img" xmlns="http://www.w3.org/2000/svg"><title>Employee as a description that is never created on its own</title><desc>A dashed box labelled Employee describes every kind of employee and is never created. Below it, joined by inheritance lines, are three solid boxes: full-time, for Ada Lovelace, paid a salary; part-time, for Alan Turing, paid hours times rate; and contractor, for Grace Hopper, paid by invoice. To the right, a crossed-out box for Edsger Dijkstra as just an employee is marked cannot be created.</desc><rect x="150" y="14" width="200" height="58" rx="8" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="2" stroke-dasharray="6 4"/><text x="250" y="38" font-family="Source Serif 4, Georgia, serif" font-size="14" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Employee</text><text x="250" y="58" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)" text-anchor="middle">describes every kind, never created</text><rect x="376" y="14" width="130" height="58" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/><text x="441" y="36" font-family="Inter, sans-serif" font-size="10" fill="var(--c-muted)" text-anchor="middle">just an employee</text><text x="441" y="56" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Edsger Dijkstra</text><line x1="382" y1="66" x2="500" y2="20" stroke="var(--c-accent)" stroke-width="2"/><text x="441" y="88" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-accent)" font-weight="600" text-anchor="middle">cannot be created</text><line x1="250" y1="83" x2="250" y2="99.5" stroke="var(--c-muted)" stroke-width="1.5"/><line x1="90" y1="99.5" x2="410" y2="99.5" stroke="var(--c-muted)" stroke-width="1.5"/><line x1="90" y1="99.5" x2="90" y2="116" stroke="var(--c-muted)" stroke-width="1.5"/><line x1="250" y1="99.5" x2="250" y2="116" stroke="var(--c-muted)" stroke-width="1.5"/><line x1="410" y1="99.5" x2="410" y2="116" stroke="var(--c-muted)" stroke-width="1.5"/><polygon points="250,72 243,83 257,83" fill="var(--c-surface)" stroke="var(--c-muted)" stroke-width="1.5"/><rect x="15" y="116" width="150" height="62" rx="7" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/><text x="90" y="136" font-family="Source Serif 4, Georgia, serif" font-size="13" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Full-time</text><text x="90" y="152" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)" text-anchor="middle">Ada Lovelace</text><text x="90" y="169" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-accent)" text-anchor="middle">pay = salary</text><rect x="175" y="116" width="150" height="62" rx="7" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/><text x="250" y="136" font-family="Source Serif 4, Georgia, serif" font-size="13" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Part-time</text><text x="250" y="152" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)" text-anchor="middle">Alan Turing</text><text x="250" y="169" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-accent)" text-anchor="middle">pay = hours × rate</text><rect x="335" y="116" width="150" height="62" rx="7" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/><text x="410" y="136" font-family="Source Serif 4, Georgia, serif" font-size="13" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Contractor</text><text x="410" y="152" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)" text-anchor="middle">Grace Hopper</text><text x="410" y="169" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-accent)" text-anchor="middle">pay = invoices</text><text x="16" y="202" font-family="Inter, sans-serif" font-size="12" fill="var(--c-muted)">Everyone the company pays is one of three kinds. Employee is what they share.</text></svg></p>
+<p><code>Employee</code> is still worth having. It holds the name, the id, the email address and everything else the three kinds share, as it did last week. What changes is its status: it describes the others, and it is never the only description of anybody. You can buy a car or a bicycle, but you cannot buy "a vehicle" that is neither.</p>
+<p>If the program refuses to create a plain <code>Employee</code>, Edsger's mistake cannot happen. Somebody has to choose which kind he is.</p>
+<h3 id="a-question-with-no-general-answer">A question with no general answer<a class="headerlink" href="#a-question-with-no-general-answer" title="Link to this section">&para;</a></h3>
+<p>Ask each kind how much they are owed. Ada answers with her salary, Alan with his hours times his rate, Grace with her invoices. Now ask <code>Employee</code>. There is nothing true it can say.</p>
+<p>Last year's 0 was a guess, and the guess hid a bug. Margaret's class forgot to answer, and nobody noticed, because the parent answered for her.</p>
+<p>A better parent asks the question and leaves the answer out. Every kind must then supply one, or it is not finished. Who should check that every kind did? Not the payroll department at the end of the month. The compiler, before anyone is paid.</p>
+<h3 id="steps-written-once">Steps written once<a class="headerlink" href="#steps-written-once" title="Link to this section">&para;</a></h3>
+<p>The contractor problem is a different one. The four steps of a payslip are the company's rules. HR wants them done the same way, in the same order, for everybody. Only some of the content differs.</p>
+<p>A paper form solves this. HR prints the form once. Some parts are printed and cannot be changed. One part is left blank, and each kind of employee must fill it in. One part comes pre-filled with the usual answer, and a kind with a different rule may cross it out and write its own.</p>
+<p><svg viewBox="0 0 520 236" role="img" xmlns="http://www.w3.org/2000/svg"><title>The payslip as a form with fixed steps and gaps</title><desc>A payslip form with four numbered steps. Step 1, gross pay, is a blank box with a dashed outline. Step 2, tax withheld, is pre-filled with 20 percent of gross. Step 3, net pay, is printed as gross minus tax. Step 4, record in the books, is printed and happens on every payslip. A legend explains the three styles: printed steps are written once and nobody changes them, blank steps every kind must fill in, and pre-filled steps hold a default that a kind may replace.</desc><rect x="16" y="12" width="300" height="212" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/><text x="30" y="36" font-family="Source Serif 4, Georgia, serif" font-size="14" fill="var(--c-ink)" font-weight="700">Payslip</text><text x="30" y="53" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)">the same steps for everyone</text><text x="30" y="86" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-muted)">1</text><text x="46" y="86" font-family="Inter, sans-serif" font-size="12" fill="var(--c-ink)">Gross pay</text><rect x="180" y="68" width="124" height="27" rx="5" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="1.8" stroke-dasharray="5 4"/><text x="30" y="124" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-muted)">2</text><text x="46" y="124" font-family="Inter, sans-serif" font-size="12" fill="var(--c-ink)">Tax withheld</text><rect x="180" y="106" width="124" height="27" rx="5" fill="var(--c-raised)" stroke="var(--c-border)" stroke-width="1.5"/><text x="242" y="124" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-muted)" text-anchor="middle">20% of gross</text><text x="30" y="162" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-muted)">3</text><text x="46" y="162" font-family="Inter, sans-serif" font-size="12" fill="var(--c-ink)">Net pay</text><rect x="180" y="144" width="124" height="27" rx="5" fill="var(--c-surface)" stroke="var(--c-ink)" stroke-width="1.5"/><text x="242" y="162" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-ink)" text-anchor="middle">gross − tax</text><text x="30" y="200" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-muted)">4</text><text x="46" y="200" font-family="Inter, sans-serif" font-size="12" fill="var(--c-ink)">Record in the books</text><rect x="180" y="182" width="124" height="27" rx="5" fill="var(--c-surface)" stroke="var(--c-ink)" stroke-width="1.5"/><text x="242" y="200" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-ink)" text-anchor="middle">every payslip</text><rect x="336" y="66" width="32" height="20" rx="5" fill="var(--c-surface)" stroke="var(--c-ink)" stroke-width="1.5"/><text x="378" y="80" font-family="Inter, sans-serif" font-size="12" fill="var(--c-ink)" font-weight="700">Printed</text><text x="378" y="97" font-family="Inter, sans-serif" font-size="11" fill="var(--c-muted)">written once by HR,</text><text x="378" y="111" font-family="Inter, sans-serif" font-size="11" fill="var(--c-muted)">nobody changes it</text><rect x="336" y="122" width="32" height="20" rx="5" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="1.8" stroke-dasharray="5 4"/><text x="378" y="136" font-family="Inter, sans-serif" font-size="12" fill="var(--c-ink)" font-weight="700">Blank</text><text x="378" y="153" font-family="Inter, sans-serif" font-size="11" fill="var(--c-muted)">every kind must</text><text x="378" y="167" font-family="Inter, sans-serif" font-size="11" fill="var(--c-muted)">fill it in</text><rect x="336" y="178" width="32" height="20" rx="5" fill="var(--c-raised)" stroke="var(--c-border)" stroke-width="1.5"/><text x="378" y="192" font-family="Inter, sans-serif" font-size="12" fill="var(--c-ink)" font-weight="700">Pre-filled</text><text x="378" y="209" font-family="Inter, sans-serif" font-size="11" fill="var(--c-muted)">a default that a kind</text><text x="378" y="223" font-family="Inter, sans-serif" font-size="11" fill="var(--c-muted)">may replace</text></svg></p>
+<p>Fill it in three times:</p>
+<p><svg viewBox="0 0 520 208" role="img" xmlns="http://www.w3.org/2000/svg"><title>Three payslips filled in from the same form</title><desc>Three payslips side by side. Ada Lovelace, full-time: gross 3,000.00 from her salary, tax 600.00 at the default 20 percent, net 2,400.00. Alan Turing, part-time: gross 1,800.00 from 120 hours at 15.00, tax 360.00 at 20 percent, net 1,440.00. Grace Hopper, contractor: gross 2,500.00 from her invoices, tax 0.00 because she pays her own, net 2,500.00. Only the gross amounts and Grace&#x27;s tax are highlighted, because those are the parts each kind wrote.</desc><rect x="16" y="12" width="152" height="166" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/><text x="28" y="34" font-family="Source Serif 4, Georgia, serif" font-size="13" fill="var(--c-ink)" font-weight="700">Ada Lovelace</text><text x="28" y="50" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)">full-time</text><line x1="16" y1="60" x2="168" y2="60" stroke="var(--c-border)" stroke-width="1.5"/><text x="28" y="80" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)">gross</text><text x="156" y="80" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-accent)" font-weight="700" text-anchor="end">3,000.00</text><text x="156" y="94" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--c-muted)" text-anchor="end">salary</text><text x="28" y="114" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)">tax</text><text x="156" y="114" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-muted)" text-anchor="end">600.00</text><text x="156" y="128" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--c-muted)" text-anchor="end">20%</text><line x1="28" y1="138" x2="156" y2="138" stroke="var(--c-border)" stroke-width="1.5"/><text x="28" y="158" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)">net</text><text x="156" y="158" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-ink)" font-weight="700" text-anchor="end">2,400.00</text><rect x="184" y="12" width="152" height="166" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/><text x="196" y="34" font-family="Source Serif 4, Georgia, serif" font-size="13" fill="var(--c-ink)" font-weight="700">Alan Turing</text><text x="196" y="50" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)">part-time</text><line x1="184" y1="60" x2="336" y2="60" stroke="var(--c-border)" stroke-width="1.5"/><text x="196" y="80" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)">gross</text><text x="324" y="80" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-accent)" font-weight="700" text-anchor="end">1,800.00</text><text x="324" y="94" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--c-muted)" text-anchor="end">120 h × 15.00</text><text x="196" y="114" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)">tax</text><text x="324" y="114" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-muted)" text-anchor="end">360.00</text><text x="324" y="128" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--c-muted)" text-anchor="end">20%</text><line x1="196" y1="138" x2="324" y2="138" stroke="var(--c-border)" stroke-width="1.5"/><text x="196" y="158" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)">net</text><text x="324" y="158" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-ink)" font-weight="700" text-anchor="end">1,440.00</text><rect x="352" y="12" width="152" height="166" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/><text x="364" y="34" font-family="Source Serif 4, Georgia, serif" font-size="13" fill="var(--c-ink)" font-weight="700">Grace Hopper</text><text x="364" y="50" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)">contractor</text><line x1="352" y1="60" x2="504" y2="60" stroke="var(--c-border)" stroke-width="1.5"/><text x="364" y="80" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)">gross</text><text x="492" y="80" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-accent)" font-weight="700" text-anchor="end">2,500.00</text><text x="492" y="94" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--c-muted)" text-anchor="end">invoices</text><text x="364" y="114" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)">tax</text><text x="492" y="114" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-accent)" font-weight="700" text-anchor="end">0.00</text><text x="492" y="128" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--c-accent)" text-anchor="end">pays her own tax</text><line x1="364" y1="138" x2="492" y2="138" stroke="var(--c-border)" stroke-width="1.5"/><text x="364" y="158" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)">net</text><text x="492" y="158" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-ink)" font-weight="700" text-anchor="end">2,500.00</text><text x="16" y="198" font-family="Inter, sans-serif" font-size="12" fill="var(--c-muted)">In colour: what each kind wrote. Everything else came from the form.</text></svg></p>
+<p>Ada and Alan only wrote their gross pay. Grace wrote her gross pay and replaced the tax, because contractors pay their own. Nobody wrote step 3 or step 4, so nobody could skip them. Grace's payments are recorded in the books like everyone else's.</p>
+<p>The same shape is everywhere once you look for it:</p>
+<ul>
+<li><strong>A driving test.</strong> The examiner's checklist is fixed by law, and each category of licence adds its own manoeuvres.</li>
+<li><strong>A tax return.</strong> The order of the boxes is set by the tax office, and the boxes you fill depend on whether you are employed or self-employed.</li>
+<li><strong>A job interview at a large company.</strong> Every candidate goes through the same stages, and the technical questions depend on the role.</li>
+</ul>
+<h2 id="naming-it">Naming it<a class="headerlink" href="#naming-it" title="Link to this section">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Definitions</p>
+<p><strong>Abstract class.</strong> A class marked <code>abstract</code>, which exists to be extended. It can have fields, constructors and methods like any other class, but you cannot create an object of it with <code>new</code>. Every object of it is really an object of one of its subclasses.</p>
+<p><strong>Concrete class.</strong> Any class that is not abstract, so that you can create objects of it. Full-time, part-time and contractor are concrete.</p>
+<p><strong>Abstract method.</strong> A method marked <code>abstract</code>, with no body: a question the class asks and does not answer. Only an abstract class can have one. Every concrete subclass must override it, and the compiler checks that it does.</p>
+<p><strong>Template method.</strong> A method that fixes the steps of a job and calls other methods for the parts that differ. It is usually <code>final</code>, so subclasses can fill in the gaps but cannot change the steps. The payslip is one. The name comes from the Template Method pattern in <em>Design Patterns</em> (1994), by Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides.</p>
+<p><strong>Hook.</strong> An ordinary method with a sensible default, which a template method calls and a subclass may override. The tax line is a hook: 20% unless a kind says otherwise.</p>
+</div>
+<h2 id="in-our-bank">In our bank<a class="headerlink" href="#in-our-bank" title="Link to this section">&para;</a></h2>
+<h3 id="where-week-7-left-us">Where week 7 left us<a class="headerlink" href="#where-week-7-left-us" title="Link to this section">&para;</a></h3>
+<p>Two things still worked at the end of week 7 that should not have. The first was this line:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">Account</span><span class="w"> </span><span class="n">account</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Account</span><span class="p">(</span><span class="n">AccountType</span><span class="p">.</span><span class="na">SAVINGS</span><span class="p">,</span><span class="w"> </span><span class="mf">500.00</span><span class="p">);</span>
+</span></code></pre></div>
+<p>It created an account that called itself a savings account and followed none of the savings rules. That is Edsger's payslip.</p>
+<p>The second was <code>withdraw</code>. Each subclass overrode it, and each one had to remember the shared checks, call <code>super.withdraw</code>, and answer <code>false</code> rather than throw. Version 2 of <code>TermDepositAccount</code> threw instead, and code written for <code>Account</code> crashed. That is the contractor printing its own payslip.</p>
+<h3 id="one-word">One word<a class="headerlink" href="#one-word" title="Link to this section">&para;</a></h3>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">abstract</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Account</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">HasBalance</span><span class="p">,</span><span class="w"> </span><span class="n">Comparable</span><span class="o">&lt;</span><span class="n">Account</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+</span></code></pre></div>
+<p>The <code>implements</code> part belongs to the next lecture. For now, read the first three words. <code>Account</code> is abstract, and the line from week 7 no longer compiles. Put it back into <code>Customer.openAccount</code> and the compiler says:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Customer.java:69: error: Account is abstract; cannot be instantiated
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>            case SAVINGS -&gt; new Account(AccountType.SAVINGS, openingBalance);
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>                            ^
+</span></code></pre></div>
+<p>An abstract class still has constructors. Every subclass builds its <code>Account</code> part with <code>super(...)</code>, exactly as in week 7. The constructors are now <code>protected</code>, because subclasses are the only ones left that can call them:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="nf">Account</span><span class="p">(</span><span class="n">AccountType</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">openingBalance</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span></code></pre></div>
+<p>The switch in <code>Customer.openAccount</code> did not change. It was already the only place that created accounts, and it already created subclasses.</p>
+<h3 id="the-question-every-account-must-answer">The question every account must answer<a class="headerlink" href="#the-question-every-account-must-answer" title="Link to this section">&para;</a></h3>
+<p>What does every kind of account decide differently? Whether a withdrawal is allowed. <code>Account</code> asks that question and does not answer it:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kd">abstract</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">allowsWithdrawal</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">total</span><span class="p">);</span>
+</span></code></pre></div>
+<p>No body, and a semicolon where the body would be. <code>total</code> is the amount that would leave the account, fee included. It is <code>protected</code> because this question is between <code>Account</code> and its subclasses. <code>BankConsole</code> has no business asking it.</p>
+<p>Now write a subclass and forget to answer:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">BusinessAccount</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">Account</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">BusinessAccount</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">openingBalance</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">        </span><span class="kd">super</span><span class="p">(</span><span class="n">AccountType</span><span class="p">.</span><span class="na">CHECKING</span><span class="p">,</span><span class="w"> </span><span class="n">openingBalance</span><span class="p">);</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>BusinessAccount.java:1: error: BusinessAccount is not abstract and does not override abstract method allowsWithdrawal(double) in Account
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>public class BusinessAccount extends Account {
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>       ^
+</span></code></pre></div>
+<p>This is Margaret's intern class, caught before it ever ran. The message even names the cure: answer the question, or declare <code>BusinessAccount</code> abstract too and leave the answer to its own subclasses.</p>
+<h3 id="the-steps-written-once">The steps, written once<a class="headerlink" href="#the-steps-written-once" title="Link to this section">&para;</a></h3>
+<p>Here is the payslip of the bank:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">withdraw</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">amount</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalArgumentException</span><span class="p">(</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">                    </span><span class="s">"A withdrawal must be positive: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amount</span><span class="p">);</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">feeFor</span><span class="p">(</span><span class="n">amount</span><span class="p">);</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">total</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">balance</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">allowsWithdrawal</span><span class="p">(</span><span class="n">total</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="w">        </span><span class="n">balance</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">total</span><span class="p">;</span>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="w">        </span><span class="n">recordWithdrawal</span><span class="p">();</span>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p><code>withdraw</code> is <code>final</code>, so no subclass can replace it. It checks the amount, works out the total, checks the balance, asks the subclass, takes the money and then tells the subclass it happened. Either the money moves and it returns <code>true</code>, or nothing moves and it returns <code>false</code>. That promise is now kept in one place, by <code>Account</code>, for every kind of account anyone will ever write.</p>
+<p>Two of the steps call ordinary methods with a default:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">feeFor</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mf">0.00</span><span class="p">;</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">recordWithdrawal</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p>These are the hooks. Most accounts charge nothing and record nothing, so most subclasses never mention them. <code>recordWithdrawal</code> is called last, only after the money has left. Why does that order matter for a current account? Because a withdrawal that failed must not use up one of its free ones.</p>
+<p>Put the steps and the subclasses side by side and you get the payslip again:</p>
+<p><svg viewBox="0 0 520 276" role="img" xmlns="http://www.w3.org/2000/svg"><title>The steps of withdraw and what each kind of account answers</title><desc>Six steps of withdraw, written in Account, with the same styles as the payslip form. Steps 1, 3 and 5 are printed: amount greater than zero, balance covers it, and take the money; they are written once and the same for all. Step 2, feeFor, is pre-filled: checking charges 0.50 after three withdrawals, savings and term deposit keep the default 0.00. Step 4, allowsWithdrawal, is blank: checking answers true, savings answers only if 100 stays in, term deposit answers false. Step 6, recordWithdrawal, is pre-filled: checking counts the withdrawal, the others do nothing.</desc><text x="16" y="24" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" font-weight="700">withdraw(amount), in Account</text><text x="301" y="24" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Checking</text><text x="386" y="24" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Savings</text><text x="471" y="24" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Term deposit</text><rect x="16" y="38" width="228" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-ink)" stroke-width="1.5"/><text x="26" y="56" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-muted)">1</text><text x="42" y="56" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-ink)">amount &gt; 0?</text><rect x="260" y="38" width="252" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="386" y="56" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)" text-anchor="middle">written once, the same for all</text><rect x="16" y="74" width="228" height="28" rx="5" fill="var(--c-raised)" stroke="var(--c-border)" stroke-width="1.5"/><text x="26" y="92" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-muted)">2</text><text x="42" y="92" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-ink)">fee = feeFor(amount)</text><rect x="260" y="74" width="82" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="301" y="92" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-accent)" font-weight="700" text-anchor="middle">0.50 after 3</text><rect x="345" y="74" width="82" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="386" y="92" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-muted)" text-anchor="middle">0.00</text><rect x="430" y="74" width="82" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="471" y="92" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-muted)" text-anchor="middle">0.00</text><rect x="16" y="110" width="228" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-ink)" stroke-width="1.5"/><text x="26" y="128" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-muted)">3</text><text x="42" y="128" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-ink)">balance covers it?</text><rect x="260" y="110" width="252" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="386" y="128" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)" text-anchor="middle">written once, the same for all</text><rect x="16" y="146" width="228" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="1.8" stroke-dasharray="5 4"/><text x="26" y="164" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-muted)">4</text><text x="42" y="164" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-ink)">allowsWithdrawal(total)</text><rect x="260" y="146" width="82" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="301" y="164" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-accent)" font-weight="700" text-anchor="middle">true</text><rect x="345" y="146" width="82" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="386" y="164" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-accent)" font-weight="700" text-anchor="middle">100 stays in</text><rect x="430" y="146" width="82" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="471" y="164" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-accent)" font-weight="700" text-anchor="middle">false</text><rect x="16" y="182" width="228" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-ink)" stroke-width="1.5"/><text x="26" y="200" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-muted)">5</text><text x="42" y="200" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-ink)">take the money</text><rect x="260" y="182" width="252" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="386" y="200" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)" text-anchor="middle">written once, the same for all</text><rect x="16" y="218" width="228" height="28" rx="5" fill="var(--c-raised)" stroke="var(--c-border)" stroke-width="1.5"/><text x="26" y="236" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-muted)">6</text><text x="42" y="236" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-ink)">recordWithdrawal()</text><rect x="260" y="218" width="82" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="301" y="236" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-accent)" font-weight="700" text-anchor="middle">counts it</text><rect x="345" y="218" width="82" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="386" y="236" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-muted)" text-anchor="middle">nothing</text><rect x="430" y="218" width="82" height="28" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="471" y="236" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-muted)" text-anchor="middle">nothing</text><text x="16" y="266" font-family="Inter, sans-serif" font-size="12" fill="var(--c-muted)">The payslip again: steps in the parent, answers in each kind&#x27;s column.</text></svg></p>
+<p><code>Account</code> now has three kinds of method, and each says something different to a subclass:</p>
+<table>
+<thead>
+<tr>
+<th>Kind of method</th>
+<th>In <code>Account</code></th>
+<th>A subclass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>final</code></td>
+<td><code>withdraw</code>, <code>deposit</code></td>
+<td>cannot change it</td>
+</tr>
+<tr>
+<td><code>abstract</code></td>
+<td><code>allowsWithdrawal</code></td>
+<td>must write it</td>
+</tr>
+<tr>
+<td>ordinary, with a default</td>
+<td><code>feeFor</code>, <code>recordWithdrawal</code>, <code>applyMonthlyInterest</code></td>
+<td>may override it</td>
+</tr>
+</tbody>
+</table>
+<h3 id="three-short-subclasses">Three short subclasses<a class="headerlink" href="#three-short-subclasses" title="Link to this section">&para;</a></h3>
+<p>A savings account must keep 100 EUR in. That is the entire class, apart from its constructors:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="w">    </span><span class="nd">@Override</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">allowsWithdrawal</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">total</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">getBalance</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">MINIMUM_BALANCE</span><span class="p">;</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p>A term deposit refuses every withdrawal:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="w">    </span><span class="nd">@Override</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">allowsWithdrawal</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">total</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p>A current account allows anything the balance covers, and uses both hooks, for its fee and its counter:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="w">    </span><span class="nd">@Override</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">allowsWithdrawal</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">total</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="nd">@Override</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">feeFor</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">withdrawalsThisMonth</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">FREE_WITHDRAWALS</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mf">0.00</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">FEE</span><span class="p">;</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">    </span><span class="nd">@Override</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">    </span><span class="kd">protected</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">recordWithdrawal</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">        </span><span class="n">withdrawalsThisMonth</span><span class="o">++</span><span class="p">;</span>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p>Compare these with week 7. None of them calls <code>super.withdraw</code> any more, and none of them repeats a check that <code>Account</code> already makes. In week 7 each subclass called the parent. Now the parent calls each subclass, at the moment it needs an answer.</p>
+<h3 id="the-version-that-cannot-be-written">The version that cannot be written<a class="headerlink" href="#the-version-that-cannot-be-written" title="Link to this section">&para;</a></h3>
+<p>Try the version of <code>TermDepositAccount</code> that crashed last week:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="w">    </span><span class="nd">@Override</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">withdraw</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">UnsupportedOperationException</span><span class="p">(</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">                </span><span class="s">"A term deposit cannot be withdrawn from."</span><span class="p">);</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>TermDepositAccount.java:23: error: withdraw(double) in TermDepositAccount cannot override withdraw(double) in Account
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    public boolean withdraw(double amount) {
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>                   ^
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>  overridden method is final
+</span></code></pre></div>
+<p>Last week, keeping the promise depended on every subclass author reading the rules. Now the class that made the promise keeps it, and the compiler stops anyone who tries to change it.</p>
+<h3 id="running-it">Running it<a class="headerlink" href="#running-it" title="Link to this section">&para;</a></h3>
+<p>The console works exactly as before. Four transfers of 100 EUR out of Ada's current account: the first three are free, and the fourth costs the fee.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>&gt; 3
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>From account number: AC-1001
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>To account number: AC-1003
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>Amount: 100
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>Sent 100.00 EUR.
+</span></code></pre></div>
+<p>Then a savings account that would drop below 100, and a term deposit:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Savings account AC-1002: 2000.00 EUR did not allow that withdrawal.
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>Term deposit AC-1004: 5000.00 EUR did not allow that withdrawal.
+</span></code></pre></div>
+<p>And the list of customers afterwards:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>Customer C-1001 (Ada Lovelace): 2 account(s), 2099.50 EUR
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>    Current account AC-1001: 99.50 EUR (free withdrawals left: 0)
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>    Savings account AC-1002: 2000.00 EUR
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>Customer C-1002 (Alan Turing): 2 account(s), 7900.00 EUR
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    Current account AC-1003: 2900.00 EUR (free withdrawals left: 3)
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    Term deposit AC-1004: 5000.00 EUR
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>Customer C-1003 (Grace Hopper): 1 account(s), 1200.00 EUR
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>    Savings account AC-1005: 1200.00 EUR
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>Total on deposit: 11199.50 EUR
+</span></code></pre></div>
+<p>500 minus four times 100, minus one fee of 0.50, is 99.50. The behaviour is the same as week 7. What changed is where the rules live, and who is able to break them.</p>
+<h2 id="common-mistakes">Common mistakes<a class="headerlink" href="#common-mistakes" title="Link to this section">&para;</a></h2>
+<div class="admonition mistake">
+<p class="admonition-title">Giving an abstract method a body</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kd">protected</span><span class="w"> </span><span class="kd">abstract</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">allowsWithdrawal</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">total</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>Account.java:151: error: abstract methods cannot have a body
+</span></code></pre></div>
+<p>Decide which one you mean. If there is a sensible default, the method is a hook: drop <code>abstract</code> and keep the body, as <code>feeFor</code> does. If there is no answer that is right for every kind, drop the body and every subclass must answer.</p>
+</div>
+<div class="admonition mistake">
+<p class="admonition-title">Making the answer private</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kd">private</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">allowsWithdrawal</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">total</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// in SavingsAccount</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>SavingsAccount.java:20: error: allowsWithdrawal(double) in SavingsAccount cannot override allowsWithdrawal(double) in Account
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>  attempting to assign weaker access privileges; was protected
+</span></code></pre></div>
+<p>An overriding method may be more visible than the parent's, never less. <code>Account</code> has to be able to call it, so it stays <code>protected</code>.</p>
+</div>
+<h2 id="the-bigger-picture">The bigger picture<a class="headerlink" href="#the-bigger-picture" title="Link to this section">&para;</a></h2>
+<p>The JDK is full of abstract classes that work like <code>Account</code>. <code>java.io.InputStream</code> has one abstract method, <code>read()</code>, which reads a single byte. Everything else, reading a whole block of bytes, skipping ahead, closing, is written once on top of it. A file, a network connection and a zip archive each answer that one question in their own way.</p>
+<p><code>java.util.AbstractList</code> does the same for lists. Answer <code>get(int)</code> and <code>size()</code>, and you have a working list with <code>contains</code>, <code>indexOf</code>, a for-each loop and <code>equals</code>, all written once by the JDK. In Module 4 you will extend <code>javafx.application.Application</code>, an abstract class whose one abstract method, <code>start</code>, is where your window is built. You write that method, and JavaFX decides when to call it.</p>
+<p>That last sentence describes every template method. The parent runs the procedure and calls you when it needs an answer. Programmers sometimes call this the Hollywood principle: <em>don't call us, we'll call you.</em></p>
+<details class="note">
+<summary>When is an abstract class the wrong tool?</summary>
+<p>When the classes share no code and no fields, only a few method names. <code>Account</code>, <code>Customer</code> and <code>Bank</code> can all give a label and a balance, and nothing else about them is the same. Making them extend one abstract parent would claim that a customer is a kind of account, and it would use up the one parent each of them is allowed. The next lecture has the right tool for that case.</p>
+</details>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Link to this section">&para;</a></h2>
+<ul>
+<li>An abstract class cannot be created with <code>new</code>. It exists to be extended, and it can still have fields, constructors and ordinary methods.</li>
+<li>An abstract method is a question with no answer in the parent. Every concrete subclass must answer it, and the compiler checks.</li>
+<li>A template method is a <code>final</code> method that fixes the steps of a job and calls abstract methods and hooks for the parts that differ.</li>
+<li>A parent can say three different things about a method: you cannot change this (<code>final</code>), you must write this (<code>abstract</code>), and you may change this (an ordinary method with a default).</li>
+</ul>
+<p><strong>Key terms:</strong> abstract class, concrete class, abstract method, template method, hook, <code>final</code> method, <code>protected</code> method.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Link to this section">&para;</a></h2>
+<p><strong>Quick checks.</strong></p>
+<ol>
+<li>Does <code>Account account = new SavingsAccount(500.00);</code> compile?</li>
+<li>Can an abstract class have a constructor? Who calls it?</li>
+<li>A current account holds 99.50 EUR and has no free withdrawals left. You withdraw 99.50. What does <code>withdraw</code> return, and does <code>withdrawalsThisMonth</code> change?</li>
+<li>Which methods of <code>Account</code> must a new subclass write, and which may it leave alone?</li>
+</ol>
+<details class="success">
+<summary>Answers</summary>
+<ol>
+<li>Yes. The variable's declared type may be abstract. The object is a <code>SavingsAccount</code>, which is concrete.</li>
+<li>Yes. Each subclass calls it with <code>super(...)</code> to build its <code>Account</code> part. Nobody else can.</li>
+<li><code>false</code>, because 99.50 plus the 0.50 fee is more than the balance. The counter does not change: <code>withdraw</code> returns before it reaches <code>recordWithdrawal</code>.</li>
+<li>It must write its constructors and <code>allowsWithdrawal</code>. It may leave <code>feeFor</code>, <code>recordWithdrawal</code> and <code>applyMonthlyInterest</code> alone. It cannot change <code>withdraw</code> or <code>deposit</code>.</li>
+</ol>
+</details>
+<div class="admonition verify">
+<p class="admonition-title">Coding exercise</p>
+<p>The bank introduces a student account: no fees, no overdraft, and at most 200 EUR per withdrawal.</p>
+<ol>
+<li>Add <code>STUDENT("Student account", 0.0010)</code> to <code>AccountType</code>, before <code>TERM_DEPOSIT</code>, and add the matching case to the switch in <code>Customer.openAccount</code>.</li>
+<li>Write <code>StudentAccount extends Account</code> with its two constructors and nothing else. Read the compiler's message.</li>
+<li>Add the one method it asks for. How many lines did the rule take? Which checks did you not have to write, and where are they?</li>
+<li>Open a student account through the console and try a withdrawal of 250.</li>
+</ol>
+</div>
+<p><strong>Think about it.</strong></p>
+<ol>
+<li>
+<p><code>deposit</code> is <code>final</code>, but <code>applyMonthlyInterest</code> is not. Why is that the right choice for each?</p>
+<details class="success">
+<summary>Hint</summary>
+<p>Look for a subclass that overrides <code>applyMonthlyInterest</code> and see what it adds. Then imagine a subclass overriding <code>deposit</code>. What could it do that you would want to allow?</p>
+</details>
+</li>
+<li>
+<p>In seminar 7, <code>Person.getRole()</code> returned <code>"Person"</code> as a placeholder, and <code>Student</code> and <code>Professor</code> each had their own <code>register</code> that differed only in the limit. Which of these would you make abstract, and which <code>final</code>?</p>
+<details class="success">
+<summary>Hint</summary>
+<p>Ask of each method what a person who is neither a student nor a professor would answer. Then ask which steps of registering must be the same for everyone.</p>
+</details>
+</li>
+</ol>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Link to this section">&para;</a></h2>
+<p><code>Account</code>, <code>Customer</code> and <code>Bank</code> can all tell you a label and a balance, and they share no parent. <code>Account</code> has already spent its one parent on being an account. Next session gives them a way to share a promise without sharing a family.</p>
+<div class="page-nav">
+<p><a class="page-nav__next" href="../interfaces/">Interfaces</a></p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../seminar-7/" class="md-footer__link md-footer__link--prev" aria-label="Previous: S7 A family of things">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                S7 A family of things
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../interfaces/" class="md-footer__link md-footer__link--next" aria-label="Next: L8.2 Interfaces">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                L8.2 Interfaces
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Evis Plaku - Course Materials
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/evisp" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.highlight", "search.suggest", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/key-concepts.js"></script>
+      
+    
+  </body>
+</html>

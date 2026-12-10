@@ -1,0 +1,3087 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learn Java object-oriented programming by building. Course materials for University Metropolitan Tirana.">
+      
+      
+        <meta name="author" content="evisp">
+      
+      
+        <link rel="canonical" href="https://evisp.github.io/java-oop-course/02-designing-with-objects/interfaces/">
+      
+      
+        <link rel="prev" href="../abstract-classes/">
+      
+      
+        <link rel="next" href="../seminar-8/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>L8.2 Interfaces - Java OOP Course</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/custom.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/key-concepts.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/projects.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#interfaces" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Java OOP Course" class="md-header__button md-logo" aria-label="Java OOP Course" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Java OOP Course
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              L8.2 Interfaces
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/evisp/java-oop-course" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    evisp/java-oop-course
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../roadmap/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Roadmap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../00-tools/" class="md-tabs__link">
+          
+  
+  
+  Tools
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../01-objects-and-state/" class="md-tabs__link">
+          
+  
+  
+  Objects and State
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Designing with Objects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+  Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../key-concepts/" class="md-tabs__link">
+          
+  
+  
+  Key Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../build-it-yourself/" class="md-tabs__link">
+          
+  
+  
+  Build It Yourself
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Java OOP Course" class="md-nav__button md-logo" aria-label="Java OOP Course" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Java OOP Course
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/evisp/java-oop-course" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    evisp/java-oop-course
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-tools/java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-tools/eclipse-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install Eclipse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-tools/git-github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git and GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objects and State
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Objects and State
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/university-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference, the university system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/thinking-in-things/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1.1 Thinking in things
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/why-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1.2 Why objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/seminar-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 Setting up and designing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/first-class/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L2.1 Your first class
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L2.2 What a variable really holds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/seminar-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 Your first classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/objects-that-refuse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L3.1 Objects that refuse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/what-belongs-to-whom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L3.2 What belongs to whom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/seminar-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 Making them refuse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/many-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L4.1 Many objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/owning-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L4.2 Objects that own other objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/seminar-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 Connecting the system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designing with Objects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Designing with Objects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../working-together/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L5.1 Object Collaboration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../telling-apart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L5.2 Object Equality
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seminar-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 Making them work together
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../one-job/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L6.1 The Single Responsibility Principle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L6.2 Enumerations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seminar-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 Splitting what you built
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inheritance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L7.1 Inheritance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../polymorphism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L7.2 Polymorphism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seminar-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 A family of things
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../abstract-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L8.1 Abstract Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L8.2 Interfaces
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L8.2 Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-the-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building the idea
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Building the idea">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-contract-instead-of-a-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A contract instead of a family
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-family-many-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One family, many contracts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-comes-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which comes first?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-our-bank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In our bank
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="In our bank">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#three-classes-one-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three classes, one question
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signing-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signing it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-method-for-all-three" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One method for all three
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#you-have-used-one-since-week-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        You have used one since week 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-natural-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The natural order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#another-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Another order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#abstract-class-or-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Abstract class or interface?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-bigger-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The bigger picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seminar-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 Many kinds, one loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/ideas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project ideas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/project-card/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project card
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/sprint-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Key Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../key-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../key-concepts/module-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objects and State
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../key-concepts/module-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designing with Objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../key-concepts/commonly-confused/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commonly confused
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build It Yourself
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build It Yourself
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build-it-yourself/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build-it-yourself/block-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Block 1 · Collections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build-it-yourself/block-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Block 2 · Inheritance and polymorphism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-the-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building the idea
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Building the idea">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-contract-instead-of-a-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A contract instead of a family
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-family-many-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One family, many contracts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-comes-first" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which comes first?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-our-bank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In our bank
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="In our bank">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#three-classes-one-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three classes, one question
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The contract
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signing-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signing it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-method-for-all-three" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One method for all three
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#you-have-used-one-since-week-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        You have used one since week 4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-natural-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The natural order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#another-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Another order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#abstract-class-or-interface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Abstract class or interface?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-bigger-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The bigger picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Designing with Objects
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="interfaces">Interfaces<a class="headerlink" href="#interfaces" title="Link to this section">&para;</a></h1>
+<p><em>A contract that unrelated classes can share</em></p>
+<p class="meta"><span class="badge">50 minutes</span><span class="badge">Week 8, session 2</span><span class="badge badge--accent">Needs: Abstract Classes</span><a class="badge badge--link" href="https://github.com/evisp/java-oop-lectures/tree/main/week-08-abstraction">Lecture code</a></p>
+
+<p><strong>What you will learn</strong></p>
+<ul>
+<li>What an interface is, and how a class keeps a contract with code outside its own family</li>
+<li>Why a class has only one parent but can implement as many interfaces as it needs</li>
+<li>How to give objects an order: <code>Comparable</code> for the order a class knows itself, <code>Comparator</code> for any other</li>
+</ul>
+<h2 id="the-problem">The problem<a class="headerlink" href="#the-problem" title="Link to this section">&para;</a></h2>
+<p>The company from the last lecture pays more than its staff. At the end of each month the accountant also pays the office rent to the landlord, the electricity bill to the power company, and the invoice from the supplier who sold the company its laptops. For every payment she needs the same two things: who is paid, and how much.</p>
+<p>The program has a loop over employees that prints those two columns. When the rent was added, somebody wrote a second loop, almost the same, for landlords. The power company got a third. Every new kind of payment means another copy.</p>
+<p>Could <code>Landlord</code> extend <code>Employee</code>, so that the first loop takes him? Say the sentence out loud: <em>a landlord is an employee.</em> He would inherit an employee id, a tax line and a payslip, and payroll would hold back his income tax. Last week's substitution test fails before you reach the end of the sentence.</p>
+<p>One parent causes a second problem. Grace is a contractor, so she belongs to the <code>Employee</code> family. She also sends invoices with a number and a due date, just like the laptop supplier, and the accounts team wants one list of everyone who sends invoices. Grace cannot join a second family. A class has one parent, and hers is taken.</p>
+<p>Then comes a request about order. The accountant files the payments from smallest to largest, and when two are equal, the one with the lower reference number goes first. HR wants the same payments in alphabetical order on the notice board.</p>
+<p>How can one loop handle things that share no family? And when Java sorts a list, how does it know what "first" means?</p>
+<h2 id="building-the-idea">Building the idea<a class="headerlink" href="#building-the-idea" title="Link to this section">&para;</a></h2>
+<h3 id="a-contract-instead-of-a-family">A contract instead of a family<a class="headerlink" href="#a-contract-instead-of-a-family" title="Link to this section">&para;</a></h3>
+<p>The payment run does not care what each payee is. It needs one promise from each of them: <em>you can tell me who to pay and how much.</em></p>
+<p><svg viewBox="0 0 520 246" role="img" xmlns="http://www.w3.org/2000/svg"><title>A payment run asking five different payees the same two questions</title><desc>A payment run box on the left asks every payment who is paid and how much. Arrows lead to five payees, each wearing a Payable tag: Ada Lovelace 2,400.00, Alan Turing 1,440.00 and Grace Hopper 2,500.00, who are employees, and the landlord 1,200.00 and the power company 310.00, who are not employees.</desc><rect x="16" y="80" width="132" height="72" rx="8" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="2"/><text x="82" y="104" font-family="Source Serif 4, Georgia, serif" font-size="13.5" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Payment run</text><text x="82" y="123" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-muted)" text-anchor="middle">for each payment:</text><text x="82" y="138" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-accent)" text-anchor="middle">who? how much?</text><path d="M148 116 C 200 116 200 30 240 30" fill="none" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round"/><polyline points="232,25 240,30 232,35" fill="none" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="246" y="22" width="50" height="16" rx="8" fill="var(--c-accent)" stroke="var(--c-accent)" stroke-width="1"/><text x="271.0" y="34" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-surface)" font-weight="700" text-anchor="middle">Payable</text><rect x="304" y="12" width="200" height="36" rx="7" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/><text x="316" y="28" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="var(--c-ink)" font-weight="700">Ada Lovelace</text><text x="316" y="41" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-muted)">employee</text><text x="494" y="35" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-accent)" font-weight="700" text-anchor="end">2,400.00</text><path d="M148 116 C 200 116 200 72 240 72" fill="none" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round"/><polyline points="232,67 240,72 232,77" fill="none" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="246" y="64" width="50" height="16" rx="8" fill="var(--c-accent)" stroke="var(--c-accent)" stroke-width="1"/><text x="271.0" y="76" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-surface)" font-weight="700" text-anchor="middle">Payable</text><rect x="304" y="54" width="200" height="36" rx="7" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/><text x="316" y="70" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="var(--c-ink)" font-weight="700">Alan Turing</text><text x="316" y="83" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-muted)">employee</text><text x="494" y="77" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-accent)" font-weight="700" text-anchor="end">1,440.00</text><path d="M148 116 C 200 116 200 114 240 114" fill="none" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round"/><polyline points="232,109 240,114 232,119" fill="none" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="246" y="106" width="50" height="16" rx="8" fill="var(--c-accent)" stroke="var(--c-accent)" stroke-width="1"/><text x="271.0" y="118" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-surface)" font-weight="700" text-anchor="middle">Payable</text><rect x="304" y="96" width="200" height="36" rx="7" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/><text x="316" y="112" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="var(--c-ink)" font-weight="700">Grace Hopper</text><text x="316" y="125" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-muted)">employee</text><text x="494" y="119" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-accent)" font-weight="700" text-anchor="end">2,500.00</text><path d="M148 116 C 200 116 200 156 240 156" fill="none" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round"/><polyline points="232,151 240,156 232,161" fill="none" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="246" y="148" width="50" height="16" rx="8" fill="var(--c-accent)" stroke="var(--c-accent)" stroke-width="1"/><text x="271.0" y="160" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-surface)" font-weight="700" text-anchor="middle">Payable</text><rect x="304" y="138" width="200" height="36" rx="7" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/><text x="316" y="154" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="var(--c-ink)" font-weight="700">Landlord</text><text x="316" y="167" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-muted)">not an employee</text><text x="494" y="161" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-accent)" font-weight="700" text-anchor="end">1,200.00</text><path d="M148 116 C 200 116 200 198 240 198" fill="none" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round"/><polyline points="232,193 240,198 232,203" fill="none" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="246" y="190" width="50" height="16" rx="8" fill="var(--c-accent)" stroke="var(--c-accent)" stroke-width="1"/><text x="271.0" y="202" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-surface)" font-weight="700" text-anchor="middle">Payable</text><rect x="304" y="180" width="200" height="36" rx="7" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/><text x="316" y="196" font-family="Source Serif 4, Georgia, serif" font-size="12" fill="var(--c-ink)" font-weight="700">Power company</text><text x="316" y="209" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-muted)">not an employee</text><text x="494" y="203" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-accent)" font-weight="700" text-anchor="end">310.00</text><text x="16" y="236" font-family="Inter, sans-serif" font-size="12" fill="var(--c-muted)">One question for all five. Two of them are not employees at all.</text></svg></p>
+<p>A promise like that is a contract. It lists what may be asked and what will be answered, and says nothing about how each payee works out its answer. The landlord and the power company sign it. So do all three kinds of employee. The run is written against the contract only, so a new kind of payment next year joins without changing a line of the run.</p>
+<p>This is last week's checkout again: one question, many answers. The difference is that the things answering no longer need a common parent.</p>
+<h3 id="one-family-many-contracts">One family, many contracts<a class="headerlink" href="#one-family-many-contracts" title="Link to this section">&para;</a></h3>
+<p>A family says what something is. A contract says what it can do for somebody. A class has one family, because a thing is one kind of thing. It can keep as many contracts as it has people to serve.</p>
+<p><svg viewBox="0 0 520 194" role="img" xmlns="http://www.w3.org/2000/svg"><title>Which contracts each payee keeps</title><desc>A grid with five columns: Ada, Alan and Grace, grouped as one family, Employee; and the landlord and the laptop supplier, who have no family. Two rows are contracts. Payable, answering who and how much, is ticked for all five. Sends invoices, answering invoice number and due date, is ticked only for Grace and the supplier.</desc><text x="292" y="22" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)" text-anchor="middle">one family: Employee</text><line x1="206" y1="30" x2="378" y2="30" stroke="var(--c-muted)" stroke-width="1.5"/><line x1="206" y1="30" x2="206" y2="36" stroke="var(--c-muted)" stroke-width="1.5"/><line x1="378" y1="30" x2="378" y2="36" stroke="var(--c-muted)" stroke-width="1.5"/><text x="458" y="22" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)" text-anchor="middle">no family</text><line x1="404" y1="30" x2="512" y2="30" stroke="var(--c-muted)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="232" y="56" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Ada</text><text x="292" y="56" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Alan</text><text x="352" y="56" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Grace</text><text x="428" y="56" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Landlord</text><text x="488" y="56" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Supplier</text><rect x="16" y="70" width="496" height="42" rx="7" fill="var(--c-raised)" stroke="var(--c-border)" stroke-width="1.2"/><text x="28" y="88" font-family="Inter, sans-serif" font-size="12" fill="var(--c-ink)" font-weight="700">Payable</text><text x="28" y="103" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-muted)">who? how much?</text><polyline points="226,91 230,95 238,86" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="286,91 290,95 298,86" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="346,91 350,95 358,86" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="422,91 426,95 434,86" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="482,91 486,95 494,86" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="120" width="496" height="42" rx="7" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1.2"/><text x="28" y="138" font-family="Inter, sans-serif" font-size="12" fill="var(--c-ink)" font-weight="700">Sends invoices</text><text x="28" y="153" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-muted)">invoice number? due date?</text><line x1="227" y1="141" x2="237" y2="141" stroke="var(--c-border)" stroke-width="2"/><line x1="287" y1="141" x2="297" y2="141" stroke="var(--c-border)" stroke-width="2"/><polyline points="346,141 350,145 358,136" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><line x1="423" y1="141" x2="433" y2="141" stroke="var(--c-border)" stroke-width="2"/><polyline points="482,141 486,145 494,136" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="16" y="184" font-family="Inter, sans-serif" font-size="12" fill="var(--c-muted)">Families are trees. Contracts cut across them.</text></svg></p>
+<p>Read Grace's column as three sentences: she is an employee, she can be paid, she sends invoices. One family and two contracts. The laptop supplier keeps the same two contracts and has no family at all.</p>
+<p>The same shape outside the office:</p>
+<ul>
+<li><strong>A power socket.</strong> A lamp, a kettle and a laptop charger share no maker, and all three fit the same socket.</li>
+<li><strong>USB-C.</strong> A phone, a laptop and a pair of headphones each promise the same plug, whatever else they are.</li>
+<li><strong>A driving licence.</strong> You, a bus driver and a taxi driver are very different people who can all answer the same question at a roadside check.</li>
+</ul>
+<h3 id="which-comes-first">Which comes first?<a class="headerlink" href="#which-comes-first" title="Link to this section">&para;</a></h3>
+<p>To sort a list, Java needs one question answered over and over, for any two items: <em>which of you comes first?</em> The answer is a number.</p>
+<p><svg viewBox="0 0 520 164" role="img" xmlns="http://www.w3.org/2000/svg"><title>What the number returned by a comparison means</title><desc>A number line. A negative result means a comes first, zero means the two take the same place, and a positive result means b comes first. Example: comparing Alan&#x27;s 1,440.00 with Ada&#x27;s 2,400.00 by amount gives a negative number, so Alan comes first.</desc><text x="16" y="22" font-family="Inter, sans-serif" font-size="12" fill="var(--c-muted)">compare(a, b) answers with a number. Only its sign matters.</text><line x1="44" y1="62" x2="476" y2="62" stroke="var(--c-muted)" stroke-width="1.5"/><text x="30" y="67" font-family="JetBrains Mono, monospace" font-size="15" fill="var(--c-muted)" text-anchor="middle">−</text><text x="490" y="67" font-family="JetBrains Mono, monospace" font-size="15" fill="var(--c-muted)" text-anchor="middle">+</text><line x1="260" y1="54" x2="260" y2="70" stroke="var(--c-ink)" stroke-width="2"/><circle cx="260" cy="62" r="4" fill="var(--c-accent)"/><text x="150" y="92" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-accent)" font-weight="700" text-anchor="middle">negative</text><text x="150" y="109" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)" text-anchor="middle">a comes first</text><text x="260" y="92" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-accent)" font-weight="700" text-anchor="middle">zero</text><text x="260" y="109" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)" text-anchor="middle">same place</text><text x="370" y="92" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-accent)" font-weight="700" text-anchor="middle">positive</text><text x="370" y="109" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)" text-anchor="middle">b comes first</text><rect x="16" y="124" width="496" height="30" rx="6" fill="var(--c-raised)" stroke="var(--c-border)" stroke-width="1.2"/><text x="264" y="143" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-ink)" text-anchor="middle">Alan 1,440.00 against Ada 2,400.00: negative, so Alan comes first</text></svg></p>
+<p>Who should answer it? There are two possibilities.</p>
+<p>The payment can know its own usual order. For the accountant, payments go by amount, then by reference number. That order is part of what a payment is, and there is exactly one of it.</p>
+<p>Every other order comes from outside. The notice board's alphabetical order is not a fact about payments. It is what HR wants this week, and next week the director may want them by due date. Each of those orders is a separate comparer, handed to the sort by whoever needs it.</p>
+<p><svg viewBox="0 0 520 260" role="img" xmlns="http://www.w3.org/2000/svg"><title>The same six payments in two orders</title><desc>Two lists of the same six payments. On the left, their own order: by amount, then by reference number. Power company 310.00, landlord 1,200.00, Alan Turing 1,440.00 with reference P-02, laptop supplier 1,440.00 with reference P-05, Ada Lovelace 2,400.00 and Grace Hopper 2,500.00. Alan and the supplier tie on amount, and the reference decides. On the right, the same payments sorted by name for the notice board.</desc><text x="16" y="24" font-family="Source Serif 4, Georgia, serif" font-size="13" fill="var(--c-ink)" font-weight="700">Its own order</text><text x="16" y="41" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)">amount, then reference</text><text x="272" y="24" font-family="Source Serif 4, Georgia, serif" font-size="13" fill="var(--c-ink)" font-weight="700">Another order</text><text x="272" y="41" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)">by name, for the notice board</text><rect x="16" y="54" width="232" height="25" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="26" y="71" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)">Power company</text><text x="132" y="71" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-muted)">P-07</text><text x="238" y="71" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="end">310.00</text><rect x="16" y="84" width="232" height="25" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="26" y="101" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)">Landlord</text><text x="132" y="101" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-muted)">P-04</text><text x="238" y="101" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="end">1,200.00</text><rect x="16" y="114" width="232" height="25" rx="5" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1.5"/><text x="26" y="131" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)">Alan Turing</text><text x="132" y="131" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-accent)" font-weight="700">P-02</text><text x="238" y="131" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="end">1,440.00</text><rect x="16" y="144" width="232" height="25" rx="5" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1.5"/><text x="26" y="161" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)">Laptop supplier</text><text x="132" y="161" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-accent)" font-weight="700">P-05</text><text x="238" y="161" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="end">1,440.00</text><rect x="16" y="174" width="232" height="25" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="26" y="191" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)">Ada Lovelace</text><text x="132" y="191" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-muted)">P-01</text><text x="238" y="191" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="end">2,400.00</text><rect x="16" y="204" width="232" height="25" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="26" y="221" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)">Grace Hopper</text><text x="132" y="221" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-muted)">P-03</text><text x="238" y="221" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="end">2,500.00</text><rect x="272" y="54" width="232" height="25" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="282" y="71" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)">Ada Lovelace</text><text x="388" y="71" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-muted)">P-01</text><text x="494" y="71" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="end">2,400.00</text><rect x="272" y="84" width="232" height="25" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="282" y="101" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)">Alan Turing</text><text x="388" y="101" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-muted)">P-02</text><text x="494" y="101" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="end">1,440.00</text><rect x="272" y="114" width="232" height="25" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="282" y="131" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)">Grace Hopper</text><text x="388" y="131" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-muted)">P-03</text><text x="494" y="131" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="end">2,500.00</text><rect x="272" y="144" width="232" height="25" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="282" y="161" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)">Landlord</text><text x="388" y="161" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-muted)">P-04</text><text x="494" y="161" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="end">1,200.00</text><rect x="272" y="174" width="232" height="25" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="282" y="191" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)">Laptop supplier</text><text x="388" y="191" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-muted)">P-05</text><text x="494" y="191" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="end">1,440.00</text><rect x="272" y="204" width="232" height="25" rx="5" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="282" y="221" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)">Power company</text><text x="388" y="221" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--c-muted)">P-07</text><text x="494" y="221" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="end">310.00</text><text x="16" y="250" font-family="Inter, sans-serif" font-size="11" fill="var(--c-accent)">a tie at 1,440.00: the reference decides</text><text x="272" y="250" font-family="Inter, sans-serif" font-size="11" fill="var(--c-muted)">the same six payments, unchanged</text></svg></p>
+<p>Look at Alan and the laptop supplier. Both are paid 1,440.00. If the comparison stopped at the amount, it would answer zero, "same place", for two different payments. Some of the tools that keep things in order treat "same place" as "same payment" and keep only one of them. The reference number breaks the tie, so the answer is zero only when it really is the same payment.</p>
+<h2 id="naming-it">Naming it<a class="headerlink" href="#naming-it" title="Link to this section">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Definitions</p>
+<p><strong>Interface.</strong> A named set of methods that a class promises to provide, written with <code>interface</code> instead of <code>class</code>. It has no fields that hold state, and you cannot create an object of it. It is a type, so variables, parameters and lists can be declared with it.</p>
+<p><strong><code>implements</code>.</strong> How a class signs an interface. The compiler checks that the class provides every method in it, each one <code>public</code>. A class extends at most one class and implements any number of interfaces.</p>
+<p><strong>Natural ordering.</strong> The one order a class defines for its own objects, by implementing <code>Comparable&lt;T&gt;</code> and its method <code>compareTo</code>. <code>Collections.sort(list)</code> uses it.</p>
+<p><strong>Comparator.</strong> An object whose job is to compare two others, by implementing <code>Comparator&lt;T&gt;</code> and its method <code>compare</code>. It supplies an order from outside the class, and <code>list.sort(comparator)</code> uses it. A class has one natural order and can have any number of comparators.</p>
+<p><strong>Consistent with equals.</strong> An ordering is consistent with equals when it returns zero exactly when <code>equals</code> returns <code>true</code>. A tiebreaker is usually what makes it so.</p>
+</div>
+<h2 id="in-our-bank">In our bank<a class="headerlink" href="#in-our-bank" title="Link to this section">&para;</a></h2>
+<h3 id="three-classes-one-question">Three classes, one question<a class="headerlink" href="#three-classes-one-question" title="Link to this section">&para;</a></h3>
+<p>At the end of week 7, three classes could tell you how much money they hold, under three different names: <code>getBalance</code> on <code>Account</code>, <code>getTotalBalance</code> on <code>Customer</code> and <code>getTotalDeposits</code> on <code>Bank</code>. A report that printed all of them needed a loop and a print statement for each.</p>
+<p>Could they share a parent? A customer is not a kind of account, and a bank is not a kind of customer. That is the landlord again.</p>
+<h3 id="the-contract">The contract<a class="headerlink" href="#the-contract" title="Link to this section">&para;</a></h3>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">HasBalance</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="nf">getLabel</span><span class="p">();</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="nf">getBalance</span><span class="p">();</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Two methods, no bodies, no fields. Neither method says <code>public</code> or <code>abstract</code>, because every method in an interface is both unless you say otherwise. The interface is the accountant's two questions, translated: what should I call you, and how much do you hold?</p>
+<h3 id="signing-it">Signing it<a class="headerlink" href="#signing-it" title="Link to this section">&para;</a></h3>
+<p><code>Account</code> signs it in the class line you saw last time:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">abstract</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Account</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">HasBalance</span><span class="p">,</span><span class="w"> </span><span class="n">Comparable</span><span class="o">&lt;</span><span class="n">Account</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+</span></code></pre></div>
+<p>One parent, which is not written, so it is <code>Object</code>, as in week 7. Two contracts. The second one is for sorting, and it comes later in this lecture.</p>
+<p><code>Customer</code> signs it too:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Customer</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">HasBalance</span><span class="w"> </span><span class="p">{</span>
+</span></code></pre></div>
+<p>and provides both methods. <code>getTotalBalance</code> is renamed to <code>getBalance</code>, the name the contract asks for:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="w">    </span><span class="nd">@Override</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getLabel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" ("</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">customerId</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">")"</span><span class="p">;</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="w">    </span><span class="nd">@Override</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">getBalance</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Account</span><span class="w"> </span><span class="n">account</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">accounts</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">            </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">account</span><span class="p">.</span><span class="na">getBalance</span><span class="p">();</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">total</span><span class="p">;</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p><code>@Override</code> works for interface methods as well. It asks the compiler to check that the contract really has a method with this name. <code>Bank</code> does the same: its label is its name, and <code>getTotalDeposits</code> becomes <code>getBalance</code>.</p>
+<p><svg viewBox="0 0 520 194" role="img" xmlns="http://www.w3.org/2000/svg"><title>Which contracts each class in the bank keeps</title><desc>A grid with five columns: CheckingAccount, SavingsAccount and TermDepositAccount, grouped as one family under Account; and Customer and Bank, which are not accounts. HasBalance, with getLabel and getBalance, is ticked for all five. Comparable of Account, with compareTo, is ticked for the three accounts only.</desc><text x="292" y="22" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)" text-anchor="middle">one family: Account</text><line x1="206" y1="30" x2="378" y2="30" stroke="var(--c-muted)" stroke-width="1.5"/><line x1="206" y1="30" x2="206" y2="36" stroke="var(--c-muted)" stroke-width="1.5"/><line x1="378" y1="30" x2="378" y2="36" stroke="var(--c-muted)" stroke-width="1.5"/><text x="458" y="22" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)" text-anchor="middle">not accounts</text><line x1="404" y1="30" x2="512" y2="30" stroke="var(--c-muted)" stroke-width="1.5" stroke-dasharray="3 3"/><text x="232" y="56" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Checking</text><text x="292" y="56" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Savings</text><text x="352" y="56" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Term</text><text x="428" y="56" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Customer</text><text x="488" y="56" font-family="Source Serif 4, Georgia, serif" font-size="11.5" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Bank</text><rect x="16" y="70" width="496" height="42" rx="7" fill="var(--c-raised)" stroke="var(--c-border)" stroke-width="1.2"/><text x="28" y="88" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--c-ink)" font-weight="700">HasBalance</text><text x="28" y="103" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-muted)">getLabel(), getBalance()</text><polyline points="226,91 230,95 238,86" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="286,91 290,95 298,86" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="346,91 350,95 358,86" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="422,91 426,95 434,86" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="482,91 486,95 494,86" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="16" y="120" width="496" height="42" rx="7" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1.2"/><text x="28" y="138" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--c-ink)" font-weight="700">Comparable&lt;Account&gt;</text><text x="28" y="153" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-muted)">compareTo(other)</text><polyline points="226,141 230,145 238,136" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="286,141 290,145 298,136" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="346,141 350,145 358,136" fill="none" stroke="var(--c-accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><line x1="423" y1="141" x2="433" y2="141" stroke="var(--c-border)" stroke-width="2"/><line x1="483" y1="141" x2="493" y2="141" stroke="var(--c-border)" stroke-width="2"/><text x="16" y="184" font-family="Inter, sans-serif" font-size="12" fill="var(--c-muted)">The payments again: one family, and contracts across it.</text></svg></p>
+<h3 id="one-method-for-all-three">One method for all three<a class="headerlink" href="#one-method-for-all-three" title="Link to this section">&para;</a></h3>
+<p>Option 7 in the console prints a balance summary. It puts the bank, every customer and every account into one list, and prints the list with one method:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">balanceSummary</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">HasBalance</span><span class="o">&gt;</span><span class="w"> </span><span class="n">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="n">items</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">bank</span><span class="p">);</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Customer</span><span class="w"> </span><span class="n">customer</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">bank</span><span class="p">.</span><span class="na">getCustomers</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">            </span><span class="n">items</span><span class="p">.</span><span class="na">add</span><span class="p">(</span><span class="n">customer</span><span class="p">);</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">            </span><span class="n">items</span><span class="p">.</span><span class="na">addAll</span><span class="p">(</span><span class="n">customer</span><span class="p">.</span><span class="na">getAccounts</span><span class="p">());</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">HasBalance</span><span class="w"> </span><span class="n">item</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">items</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">            </span><span class="n">printBalance</span><span class="p">(</span><span class="n">item</span><span class="p">);</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">printBalance</span><span class="p">(</span><span class="n">HasBalance</span><span class="w"> </span><span class="n">item</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">printf</span><span class="p">(</span><span class="s">"%-28s %10.2f EUR%n"</span><span class="p">,</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">                </span><span class="n">item</span><span class="p">.</span><span class="na">getLabel</span><span class="p">(),</span><span class="w"> </span><span class="n">item</span><span class="p">.</span><span class="na">getBalance</span><span class="p">());</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p>After the four transfers from the last lecture:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>Bank of Tirana                 11199.50 EUR
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>Ada Lovelace (C-1001)           2099.50 EUR
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>Current account AC-1001           99.50 EUR
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Savings account AC-1002         2000.00 EUR
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>Alan Turing (C-1002)            7900.00 EUR
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>Current account AC-1003         2900.00 EUR
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>Term deposit AC-1004            5000.00 EUR
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>Grace Hopper (C-1003)           1200.00 EUR
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>Savings account AC-1005         1200.00 EUR
+</span></code></pre></div>
+<p><code>printBalance</code> has two lines and no idea what it was handed. Its parameter is declared as <code>HasBalance</code>, so it may ask only what the contract promises, and each object answers in its own way. That is the declared type and the actual class from week 7, without a shared parent.</p>
+<h3 id="you-have-used-one-since-week-4">You have used one since week 4<a class="headerlink" href="#you-have-used-one-since-week-4" title="Link to this section">&para;</a></h3>
+<p>In week 4 you wrote this, and were asked what you bought by writing <code>List</code> on the left:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">List</span><span class="o">&lt;</span><span class="n">Account</span><span class="o">&gt;</span><span class="w"> </span><span class="n">accounts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ArrayList</span><span class="o">&lt;&gt;</span><span class="p">();</span>
+</span></code></pre></div>
+<p><code>List</code> is an interface, and <code>ArrayList</code> is one class that implements it. Every method you write against <code>List</code> works with an <code>ArrayList</code>, a <code>LinkedList</code>, or any other class that signs the same contract. The variable promises only what the contract promises, so the class on the right can change without anything on the left noticing.</p>
+<h3 id="the-natural-order">The natural order<a class="headerlink" href="#the-natural-order" title="Link to this section">&para;</a></h3>
+<p>The accountant's files go from smallest to largest. Accounts do the same. <code>Account</code> signs <code>Comparable&lt;Account&gt;</code>, which has one method:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="w">    </span><span class="nd">@Override</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">compareTo</span><span class="p">(</span><span class="n">Account</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">byBalance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Double</span><span class="p">.</span><span class="na">compare</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="na">balance</span><span class="p">);</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">byBalance</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">byBalance</span><span class="p">;</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">accountNumber</span><span class="p">.</span><span class="na">compareTo</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="na">accountNumber</span><span class="p">);</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p><code>Double.compare</code> returns the number from the figure above: negative, zero or positive. When two accounts hold the same money, the account numbers break the tie, the same way the reference numbers did for Alan and the laptop supplier. <code>String</code> is <code>Comparable</code> too, so <code>"AC-1002"</code> comes before <code>"AC-1005"</code>. Now <code>compareTo</code> returns zero only for the same account, which is exactly when <code>equals</code> says <code>true</code>.</p>
+<p>With that one method in place, the console sorts with a single line:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">accountsByBalance</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Account</span><span class="o">&gt;</span><span class="w"> </span><span class="n">accounts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bank</span><span class="p">.</span><span class="na">getAllAccounts</span><span class="p">();</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">        </span><span class="n">Collections</span><span class="p">.</span><span class="na">sort</span><span class="p">(</span><span class="n">accounts</span><span class="p">);</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">        </span><span class="n">printAccounts</span><span class="p">(</span><span class="n">accounts</span><span class="p">);</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p><code>getAllAccounts</code> builds a new list each time, so sorting it does not rearrange any customer's accounts. Option 5:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>Current account AC-1001: 99.50 EUR (free withdrawals left: 0)
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>Savings account AC-1005: 1200.00 EUR
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>Savings account AC-1002: 2000.00 EUR
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>Current account AC-1003: 2900.00 EUR (free withdrawals left: 3)
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>Term deposit AC-1004: 5000.00 EUR
+</span></code></pre></div>
+<h3 id="another-order">Another order<a class="headerlink" href="#another-order" title="Link to this section">&para;</a></h3>
+<p>A bank clerk looking for an account wants them by number. That is the notice board: an order that is useful to somebody, and not part of what an account is. It goes in a class of its own:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ByAccountNumber</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">Comparator</span><span class="o">&lt;</span><span class="n">Account</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="nd">@Override</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">compare</span><span class="p">(</span><span class="n">Account</span><span class="w"> </span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">Account</span><span class="w"> </span><span class="n">second</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">first</span><span class="p">.</span><span class="na">getAccountNumber</span><span class="p">().</span><span class="na">compareTo</span><span class="p">(</span><span class="n">second</span><span class="p">.</span><span class="na">getAccountNumber</span><span class="p">());</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="p">}</span>
+</span></code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">accountsByNumber</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Account</span><span class="o">&gt;</span><span class="w"> </span><span class="n">accounts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bank</span><span class="p">.</span><span class="na">getAllAccounts</span><span class="p">();</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">        </span><span class="n">accounts</span><span class="p">.</span><span class="na">sort</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ByAccountNumber</span><span class="p">());</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">        </span><span class="n">printAccounts</span><span class="p">(</span><span class="n">accounts</span><span class="p">);</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p>Option 6:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>Current account AC-1001: 99.50 EUR (free withdrawals left: 0)
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>Savings account AC-1002: 2000.00 EUR
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>Current account AC-1003: 2900.00 EUR (free withdrawals left: 3)
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>Term deposit AC-1004: 5000.00 EUR
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>Savings account AC-1005: 1200.00 EUR
+</span></code></pre></div>
+<p><code>Comparator</code> is an interface too, one that Java wrote. A whole class for one line of comparison feels heavy, and in week 12 lambdas will shorten it to a single line. The idea will not change: an order handed to the sort from outside.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>Comparable&lt;Account&gt;</code></th>
+<th><code>Comparator&lt;Account&gt;</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Written in</td>
+<td><code>Account</code> itself</td>
+<td>a separate class</td>
+</tr>
+<tr>
+<td>Method</td>
+<td><code>compareTo(other)</code></td>
+<td><code>compare(first, second)</code></td>
+</tr>
+<tr>
+<td>How many</td>
+<td>one per class</td>
+<td>as many as you need</td>
+</tr>
+<tr>
+<td>Used by</td>
+<td><code>Collections.sort(list)</code></td>
+<td><code>list.sort(new ByAccountNumber())</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="abstract-class-or-interface">Abstract class or interface?<a class="headerlink" href="#abstract-class-or-interface" title="Link to this section">&para;</a></h3>
+<p><code>Account</code> is now both: an abstract class that its three kinds extend, and a class that keeps two contracts. Each tool answers a different question.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Abstract class</th>
+<th>Interface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fields that hold state</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Constructors</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Code it hands to the classes that use it</td>
+<td>yes</td>
+<td>only <code>default</code> methods (see the note below)</td>
+</tr>
+<tr>
+<td>How many a class can have</td>
+<td>one</td>
+<td>as many as it needs</td>
+</tr>
+<tr>
+<td>Reads as</td>
+<td><em>is a</em></td>
+<td><em>can</em></td>
+</tr>
+</tbody>
+</table>
+<p>Use an abstract class when several classes are kinds of one thing and share fields and code. Use an interface when classes that are different kinds of thing must answer the same questions.</p>
+<h2 id="common-mistakes">Common mistakes<a class="headerlink" href="#common-mistakes" title="Link to this section">&para;</a></h2>
+<div class="admonition mistake">
+<p class="admonition-title">Implementing an interface method without <code>public</code></p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">String</span><span class="w"> </span><span class="nf">getLabel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// in Customer</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Customer.java:49: error: getLabel() in Customer cannot implement getLabel() in HasBalance
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    String getLabel() {
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>           ^
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>  attempting to assign weaker access privileges; was public
+</span></code></pre></div>
+<p>The interface does not write <code>public</code>, but its methods are public anyway. A class that implements one must keep it public.</p>
+</div>
+<div class="admonition mistake">
+<p class="admonition-title">Comparing by subtracting</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">compareTo</span><span class="p">(</span><span class="n">Account</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="n">balance</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="na">balance</span><span class="p">);</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>It looks shorter, it compiles, and it is wrong. Start the console fresh, move 500.40 from AC-1003 to AC-1005, so that AC-1003 holds 1999.60, and sort:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>Savings account AC-1005: 1700.40 EUR
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>Savings account AC-1002: 2000.00 EUR
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>Current account AC-1003: 1999.60 EUR (free withdrawals left: 2)
+</span></code></pre></div>
+<p>The difference is 0.40. Casting to <code>int</code> throws away the fraction, so the answer is 0, "same place", and the two accounts stay in whatever order they happened to be in. Use <code>Double.compare</code> or <code>Integer.compare</code>, and add a tiebreaker.</p>
+</div>
+<h2 id="the-bigger-picture">The bigger picture<a class="headerlink" href="#the-bigger-picture" title="Link to this section">&para;</a></h2>
+<p>Java's own library is built on contracts like these. <code>String</code>, <code>Integer</code> and <code>LocalDate</code> all implement <code>Comparable</code>, which is why a list of names sorts with no extra code from you. <code>Iterable</code> is the contract behind the for-each loop: any class that signs it can stand after the colon in <code>for (Account account : accounts)</code>.</p>
+<p>The habit you started in week 4, writing <code>List</code> on the left, has a name. <em>Design Patterns</em>, the same book as last lecture's template method, puts it as <em>program to an interface, not an implementation</em>. Code that depends on a contract keeps working when the class behind it is replaced.</p>
+<p>Good contracts are small. <code>Comparable</code> has one method and <code>HasBalance</code> has two, so they are easy to keep. A class that signs a contract must provide every method in it, so a contract with twenty methods is a heavy promise that few classes can make honestly. Robert C. Martin calls this the interface segregation principle, the I in SOLID. You met the S, single responsibility, in week 6.</p>
+<details class="note">
+<summary>Can an interface contain code?</summary>
+<p>Since Java 8, yes, in a limited way. An interface may have <code>default</code> methods, which have a body and use the interface's other methods. <code>Comparator</code> has one called <code>reversed()</code>, so <code>accounts.sort(new ByAccountNumber().reversed())</code> sorts from the highest number down, and <code>ByAccountNumber</code> never had to write it. An interface still has no fields that hold state, and you still cannot create one with <code>new</code>.</p>
+</details>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Link to this section">&para;</a></h2>
+<ul>
+<li>An interface is a contract: a set of methods a class promises to provide, with no state of its own.</li>
+<li>A class extends one class and implements as many interfaces as it needs. The family says what it is; the contracts say what it can do.</li>
+<li>Code written against an interface works with every class that implements it, whatever family that class belongs to.</li>
+<li><code>Comparable</code> gives a class its one natural order. A <code>Comparator</code> supplies any other order from outside. Both answer with a negative number, zero or a positive number, and a tiebreaker keeps zero for the same object only.</li>
+</ul>
+<p><strong>Key terms:</strong> interface, <code>implements</code>, contract, <code>Comparable</code>, <code>compareTo</code>, natural ordering, <code>Comparator</code>, consistent with equals.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Link to this section">&para;</a></h2>
+<p><strong>Quick checks.</strong></p>
+<ol>
+<li>Does <code>HasBalance item = new HasBalance();</code> compile?</li>
+<li><code>HasBalance item = ada;</code>, where <code>ada</code> is a <code>Customer</code>. Can you then call <code>item.getAccounts()</code>?</li>
+<li>Does <code>Collections.sort(bank.getCustomers());</code> compile?</li>
+<li>Two accounts each hold 500.00 EUR, AC-1001 and AC-1007. Is <code>first.compareTo(second)</code> negative, zero or positive?</li>
+</ol>
+<details class="success">
+<summary>Answers</summary>
+<ol>
+<li>No: "HasBalance is abstract; cannot be instantiated". An interface is a contract, and nothing has signed it yet.</li>
+<li>No. The declared type is <code>HasBalance</code>, and the contract has only <code>getLabel</code> and <code>getBalance</code>. The object is still a <code>Customer</code>, but the variable cannot see that.</li>
+<li>No: "no suitable method found for sort(List<Customer>)". <code>Customer</code> does not implement <code>Comparable</code>, so Java does not know what "first" means for customers.</li>
+<li>Negative. The balances tie, so the account numbers decide, and <code>"AC-1001"</code> comes before <code>"AC-1007"</code>.</li>
+</ol>
+</details>
+<div class="admonition verify">
+<p class="admonition-title">Coding exercise</p>
+<p>The clerk wants accounts grouped by type: current accounts first, then savings, then term deposits, each group in account number order.</p>
+<ol>
+<li>Write <code>ByType implements Comparator&lt;Account&gt;</code>. Compare the types first, and use the account numbers to break the tie.</li>
+<li>Add option 8, <em>Accounts by type</em>, to <code>BankConsole</code>.</li>
+<li>You compared two <code>AccountType</code> values without writing a <code>compareTo</code> for them. Where did it come from, and what order does it use?</li>
+</ol>
+</div>
+<p><strong>Think about it.</strong></p>
+<ol>
+<li>
+<p>Should <code>Customer</code> have a natural order? If so, by name or by id? Defend your answer.</p>
+<details class="success">
+<summary>Hint</summary>
+<p>Look at <code>setName</code>. Then think about two customers with the same name, and what "consistent with equals" asks of <code>compareTo</code>.</p>
+</details>
+</li>
+<li>
+<p>In seminar 7, a teaching assistant could not extend both <code>Student</code> and <code>Professor</code>. With interfaces, how would you write one?</p>
+<details class="success">
+<summary>Hint</summary>
+<p>Decide what a teaching assistant <em>is</em>, and make that the one parent. Then list what the program asks of anyone who teaches, and make that a contract that both <code>Professor</code> and the assistant can sign.</p>
+</details>
+</li>
+</ol>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Link to this section">&para;</a></h2>
+<p>This closes Module 2. In week 5 objects learned to work together, in week 6 each class got one job, in week 7 classes were built on other classes, and this week a parent learned to leave gaps and unrelated classes learned to share a promise. Module 3 opens with the thing the broken term deposit did in week 7, throwing an exception, and asks when that is the right thing to do.</p>
+<div class="page-nav">
+<p><a class="page-nav__next" href="../">Back to the module</a></p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../abstract-classes/" class="md-footer__link md-footer__link--prev" aria-label="Previous: L8.1 Abstract Classes">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                L8.1 Abstract Classes
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../seminar-8/" class="md-footer__link md-footer__link--next" aria-label="Next: S8 Many kinds, one loop">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                S8 Many kinds, one loop
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Evis Plaku - Course Materials
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/evisp" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.highlight", "search.suggest", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/key-concepts.js"></script>
+      
+    
+  </body>
+</html>
