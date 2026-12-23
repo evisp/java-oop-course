@@ -1,0 +1,3446 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Learn Java object-oriented programming by building. Course materials for University Metropolitan Tirana.">
+      
+      
+        <meta name="author" content="evisp">
+      
+      
+        <link rel="canonical" href="https://evisp.github.io/java-oop-course/03-robust-and-modern-java/files/">
+      
+      
+        <link rel="prev" href="../exceptions/">
+      
+      
+        <link rel="next" href="../seminar-9/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>L9.2 Files - Java OOP Course</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/custom.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/key-concepts.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/projects.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#files" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Java OOP Course" class="md-header__button md-logo" aria-label="Java OOP Course" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Java OOP Course
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              L9.2 Files
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/evisp/java-oop-course" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    evisp/java-oop-course
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../roadmap/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Roadmap
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../00-tools/" class="md-tabs__link">
+          
+  
+  
+  Tools
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../01-objects-and-state/" class="md-tabs__link">
+          
+  
+  
+  Objects and State
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../02-designing-with-objects/" class="md-tabs__link">
+          
+  
+  
+  Designing with Objects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Robust and Modern Java
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+  Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../key-concepts/" class="md-tabs__link">
+          
+  
+  
+  Key Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../build-it-yourself/" class="md-tabs__link">
+          
+  
+  
+  Build It Yourself
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Java OOP Course" class="md-nav__button md-logo" aria-label="Java OOP Course" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Java OOP Course
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/evisp/java-oop-course" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    evisp/java-oop-course
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tools
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tools
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-tools/java/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-tools/eclipse-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install Eclipse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-tools/git-github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git and GitHub
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objects and State
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Objects and State
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/university-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference, the university system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/thinking-in-things/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1.1 Thinking in things
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/why-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1.2 Why objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/seminar-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1 Setting up and designing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/first-class/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L2.1 Your first class
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L2.2 What a variable really holds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/seminar-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2 Your first classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/objects-that-refuse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L3.1 Objects that refuse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/what-belongs-to-whom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L3.2 What belongs to whom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/seminar-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3 Making them refuse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/many-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L4.1 Many objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/owning-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L4.2 Objects that own other objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-objects-and-state/seminar-4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4 Connecting the system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designing with Objects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Designing with Objects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-designing-with-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-designing-with-objects/working-together/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L5.1 Object Collaboration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-designing-with-objects/telling-apart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L5.2 Object Equality
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-designing-with-objects/seminar-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5 Making them work together
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-designing-with-objects/one-job/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L6.1 The Single Responsibility Principle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-designing-with-objects/enums/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L6.2 Enumerations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-designing-with-objects/seminar-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6 Splitting what you built
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-designing-with-objects/inheritance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L7.1 Inheritance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-designing-with-objects/polymorphism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L7.2 Polymorphism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-designing-with-objects/seminar-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7 A family of things
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-designing-with-objects/abstract-classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L8.1 Abstract Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-designing-with-objects/interfaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L8.2 Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-designing-with-objects/seminar-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8 Many kinds, one loop
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robust and Modern Java
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robust and Modern Java
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exceptions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L9.1 Exceptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L9.2 Files
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L9.2 Files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-the-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building the idea
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Building the idea">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#somewhere-that-outlives-the-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Somewhere that outlives the program
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-ways-to-write-the-same-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two ways to write the same order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#open-use-close" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open, use, close
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reading-what-someone-else-wrote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading what someone else wrote
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-our-bank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In our bank
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="In our bank">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-class-for-saving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A class for saving
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#text-a-csv-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text: a CSV file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#binary-dataoutputstream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binary: DataOutputStream
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-snapshot-objectoutputstream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A snapshot: ObjectOutputStream
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#three-files-compared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three files, compared
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loading-at-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading at start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-data-a-file-of-transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real data: a file of transactions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-bigger-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The bigger picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seminar-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9 Surviving a restart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maps-and-sets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L10.1 Maps and Sets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ordered-collections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L10.2 Ordered Collections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../seminar-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S10 The right collection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/ideas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project ideas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/project-card/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project card
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/sprint-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sprint 1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Key Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../key-concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../key-concepts/module-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objects and State
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../key-concepts/module-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Designing with Objects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../key-concepts/module-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robust and Modern Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../key-concepts/commonly-confused/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commonly confused
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build It Yourself
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build It Yourself
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build-it-yourself/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build-it-yourself/block-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Block 1 · Collections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../build-it-yourself/block-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Block 2 · Inheritance and polymorphism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-the-idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building the idea
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Building the idea">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#somewhere-that-outlives-the-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Somewhere that outlives the program
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#two-ways-to-write-the-same-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two ways to write the same order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#open-use-close" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open, use, close
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reading-what-someone-else-wrote" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading what someone else wrote
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#naming-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Naming it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-our-bank" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In our bank
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="In our bank">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-class-for-saving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A class for saving
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#text-a-csv-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text: a CSV file
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#binary-dataoutputstream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binary: DataOutputStream
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-snapshot-objectoutputstream" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A snapshot: ObjectOutputStream
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#three-files-compared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Three files, compared
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loading-at-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading at start
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#real-data-a-file-of-transactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Real data: a file of transactions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-bigger-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The bigger picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Next
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Robust and Modern Java
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="files">Files<a class="headerlink" href="#files" title="Link to this section">&para;</a></h1>
+<p><em>Data that outlives the program</em></p>
+<p class="meta"><span class="badge">50 minutes</span><span class="badge">Week 9, session 2</span><span class="badge badge--accent">Needs: Exceptions</span><a class="badge badge--link" href="https://github.com/evisp/java-oop-lectures/tree/main/week-09-exceptions-and-files">Lecture code</a></p>
+
+<p><strong>What you will learn</strong></p>
+<ul>
+<li>How to save objects to a file and load them back, as text and as binary data</li>
+<li>How try-with-resources makes sure a file is always closed, even when something fails</li>
+<li>How to read real data that contains mistakes without stopping at the first one</li>
+</ul>
+<h2 id="the-problem">The problem<a class="headerlink" href="#the-problem" title="Link to this section">&para;</a></h2>
+<p>The online shop from the last lecture restarts its servers every night at three o'clock to install updates. When a program stops, everything it held in memory is gone: every order, every customer, every basket. Yet the next morning, your order history is still there.</p>
+<p>The shop also receives a file from its warehouse every evening, with the day's deliveries. It has a few thousand lines, some of them typed by people, and a few of them are wrong: a missing field, a price with a letter in it. The shop has to process every good line and report the bad ones, instead of giving up at the first one.</p>
+<p>Where does the order history wait overnight? And how does a program read a file it did not write, when it knows that some of the lines will be wrong?</p>
+<h2 id="building-the-idea">Building the idea<a class="headerlink" href="#building-the-idea" title="Link to this section">&para;</a></h2>
+<h3 id="somewhere-that-outlives-the-program">Somewhere that outlives the program<a class="headerlink" href="#somewhere-that-outlives-the-program" title="Link to this section">&para;</a></h3>
+<p>Objects live in memory, and memory belongs to the running program. When the program ends, so do they. A file lives on the disk, and it is still there after the program, and the computer, have been switched off.</p>
+<p><svg viewBox="0 0 520 216" role="img" xmlns="http://www.w3.org/2000/svg"><title>Saving before the program closes, loading when it starts</title><desc>Run 1 holds three objects in memory and saves them to orders.csv on disk. Then the program closes and memory is empty. Run 2 loads orders.csv and has the same three objects again.</desc><text x="16" y="20" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)" font-weight="600">memory</text><text x="16" y="136" font-family="Inter, sans-serif" font-size="10.5" fill="var(--c-muted)" font-weight="600">disk</text><rect x="16" y="28" width="150" height="76" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1.5"/><text x="91" y="46" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Run 1</text><rect x="32" y="58" width="34" height="30" rx="5" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1.5"/><rect x="74" y="58" width="34" height="30" rx="5" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1.5"/><rect x="116" y="58" width="34" height="30" rx="5" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1.5"/><rect x="185" y="28" width="150" height="76" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="260" y="62" font-family="Inter, sans-serif" font-size="11" fill="var(--c-muted)" text-anchor="middle">program closed</text><text x="260" y="78" font-family="Inter, sans-serif" font-size="11" fill="var(--c-muted)" text-anchor="middle">memory is empty</text><rect x="354" y="28" width="150" height="76" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1.5"/><text x="429" y="46" font-family="Source Serif 4, Georgia, serif" font-size="12.5" fill="var(--c-ink)" font-weight="700" text-anchor="middle">Run 2</text><rect x="370" y="58" width="34" height="30" rx="5" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1.5"/><rect x="412" y="58" width="34" height="30" rx="5" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1.5"/><rect x="454" y="58" width="34" height="30" rx="5" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1.5"/><path d="M222 128 h62 l14 14 v38 h-76 z" fill="var(--c-surface)" stroke="var(--c-accent)" stroke-width="2"/><text x="260" y="160" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" font-weight="700" text-anchor="middle">orders.csv</text><line x1="120" y1="106" x2="218" y2="150" stroke="var(--c-accent)" stroke-width="2"/><polyline points="210.0,150.6 218,150 213.2,143.6" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="150" y="146" font-family="Inter, sans-serif" font-size="11" fill="var(--c-accent)" font-weight="700" text-anchor="middle">save</text><line x1="302" y1="150" x2="400" y2="106" stroke="var(--c-accent)" stroke-width="2"/><polyline points="395.2,112.4 400,106 392.0,105.4" fill="none" stroke="var(--c-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="370" y="146" font-family="Inter, sans-serif" font-size="11" fill="var(--c-accent)" font-weight="700" text-anchor="middle">load</text><text x="16" y="206" font-family="Inter, sans-serif" font-size="12" fill="var(--c-muted)">Objects live only while the program runs. A file is still there tomorrow.</text></svg></p>
+<p>So the shop does two things. Before it stops, it writes what it needs into a file. When it starts, it reads the file and builds the same objects again. Nothing in the file is an object. It holds enough about each object to make a new one exactly like it.</p>
+<h3 id="two-ways-to-write-the-same-order">Two ways to write the same order<a class="headerlink" href="#two-ways-to-write-the-same-order" title="Link to this section">&para;</a></h3>
+<p>There is more than one way to write an order into a file. Look at the receipt in your email, and at the barcode on the parcel label. Both describe the same order. The receipt is written for people: you can read it, check it, and correct it by hand. The barcode is written for machines: the scanner reads it in one go, and a person cannot read it at all.</p>
+<p>Files come in the same two kinds. Here is one order line written both ways:</p>
+<p><svg viewBox="0 0 520 186" role="img" xmlns="http://www.w3.org/2000/svg"><title>One order line as text and as binary</title><desc>The order line 1042, Desk lamp, 2, 29.00 written as text is 22 characters, one byte each. Written as binary it is 27 bytes: 4 bytes for the int 1042, 2 bytes of length and 9 letters for Desk lamp, 4 bytes for the int 2, and 8 bytes for the double 29.00.</desc><text x="16" y="22" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)" font-weight="700">As text: one byte per character</text><text x="504" y="22" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-accent)" font-weight="700" text-anchor="end">22 bytes</text><rect x="16" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="25.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">1</text><rect x="37" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="46.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">0</text><rect x="58" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="67.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">4</text><rect x="79" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="88.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">2</text><rect x="100" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="109.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">,</text><rect x="121" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="130.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">D</text><rect x="142" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="151.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">e</text><rect x="163" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="172.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">s</text><rect x="184" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="193.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">k</text><rect x="205" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="214.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">␣</text><rect x="226" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="235.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">l</text><rect x="247" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="256.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">a</text><rect x="268" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="277.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">m</text><rect x="289" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="298.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">p</text><rect x="310" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="319.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">,</text><rect x="331" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="340.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">2</text><rect x="352" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="361.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">,</text><rect x="373" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="382.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">2</text><rect x="394" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="403.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">9</text><rect x="415" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="424.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">.</text><rect x="436" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="445.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">0</text><rect x="457" y="30" width="19" height="26" rx="3" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1"/><text x="466.5" y="47" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-ink)" text-anchor="middle">0</text><text x="16" y="92" font-family="Inter, sans-serif" font-size="11.5" fill="var(--c-ink)" font-weight="700">As binary: each value as its own bytes</text><text x="504" y="92" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--c-accent)" font-weight="700" text-anchor="end">27 bytes</text><rect x="16.0" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="23.8" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">00</text><rect x="33.6" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="41.400000000000006" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">00</text><rect x="51.2" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="59.0" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">04</text><rect x="68.80000000000001" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="76.60000000000001" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">12</text><line x1="16" y1="132" x2="84.4" y2="132" stroke="var(--c-accent)" stroke-width="1.5"/><text x="50.2" y="146" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-muted)" text-anchor="middle">int 1042</text><rect x="90.4" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="98.2" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">00</text><rect x="108.0" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="115.8" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">09</text><rect x="125.60000000000001" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="133.4" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">D</text><rect x="143.20000000000002" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="151.00000000000003" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">e</text><rect x="160.8" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="168.60000000000002" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">s</text><rect x="178.4" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="186.20000000000002" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">k</text><rect x="196.0" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="203.8" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">␣</text><rect x="213.60000000000002" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="221.40000000000003" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">l</text><rect x="231.20000000000002" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="239.00000000000003" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">a</text><rect x="248.8" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="256.6" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">m</text><rect x="266.4" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="274.2" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">p</text><line x1="90.4" y1="132" x2="282.0" y2="132" stroke="var(--c-accent)" stroke-width="1.5"/><text x="186.20000000000002" y="146" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-muted)" text-anchor="middle">length, then letters</text><rect x="288.0" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="295.8" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">00</text><rect x="305.6" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="313.40000000000003" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">00</text><rect x="323.2" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="331.0" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">00</text><rect x="340.8" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="348.6" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">02</text><line x1="288.0" y1="132" x2="356.4" y2="132" stroke="var(--c-accent)" stroke-width="1.5"/><text x="322.2" y="146" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-muted)" text-anchor="middle">int 2</text><rect x="362.4" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="370.2" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">40</text><rect x="380.0" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="387.8" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">3D</text><rect x="397.59999999999997" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="405.4" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">00</text><rect x="415.2" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="423.0" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">00</text><rect x="432.79999999999995" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="440.59999999999997" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">00</text><rect x="450.4" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="458.2" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">00</text><rect x="468.0" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="475.8" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">00</text><rect x="485.6" y="100" width="15.600000000000001" height="26" rx="3" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1"/><text x="493.40000000000003" y="117" font-family="JetBrains Mono, monospace" font-size="8.5" fill="var(--c-ink)" text-anchor="middle">00</text><line x1="362.4" y1="132" x2="501.2" y2="132" stroke="var(--c-accent)" stroke-width="1.5"/><text x="431.79999999999995" y="146" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-muted)" text-anchor="middle">double 29.00</text><text x="16" y="176" font-family="Inter, sans-serif" font-size="12" fill="var(--c-muted)">Text has to be read and turned back into numbers. Binary is read straight into them.</text></svg></p>
+<p>As <strong>text</strong>, every value is turned into characters. The quantity 2 becomes the character <code>2</code>, and the price becomes the five characters <code>29.00</code>. Any editor can show the file, and any person can fix a line in it. To use the values again, the program has to read the characters and turn them back into numbers.</p>
+<p>As <strong>binary</strong>, every value is written as the bytes the computer already keeps in memory. An <code>int</code> is always 4 bytes, and a <code>double</code> is always 8 bytes, whatever its value. Reading it back needs no conversion, and a <code>double</code> comes back exactly. Here the binary version is longer, because these numbers are short as text. In a whole file the binary version is usually smaller, because text repeats labels and separators on every line.</p>
+<p>There is a third way. Instead of writing each value, a program can pack up its objects whole, the way a removal company moves a shelf with everything still on it. It is the least work, and it only fits back into the same kind of shelf: if the shelf has changed, the load no longer fits.</p>
+<h3 id="open-use-close">Open, use, close<a class="headerlink" href="#open-use-close" title="Link to this section">&para;</a></h3>
+<p>Writing to a file takes three steps: open it, write, close it. Closing matters. Until a file is closed, part of what you wrote may still be waiting in memory, and another program may not be allowed to open the file.</p>
+<p>But writing can fail halfway: the disk is full, or the program throws while preparing the next line. The close has to happen anyway.</p>
+<p><svg viewBox="0 0 520 162" role="img" xmlns="http://www.w3.org/2000/svg"><title>try-with-resources closes the file on every path</title><desc>Open, then use, then close. Whether the block ends normally or throws an exception, the path leads to close, which Java does by itself.</desc><rect x="16" y="40" width="128" height="52" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1.5"/><text x="80" y="62" font-family="Source Serif 4, Georgia, serif" font-size="13" fill="var(--c-ink)" font-weight="700" text-anchor="middle">open</text><text x="80" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-muted)" text-anchor="middle">try (... = open)</text><rect x="196" y="40" width="128" height="52" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1.5"/><text x="260" y="62" font-family="Source Serif 4, Georgia, serif" font-size="13" fill="var(--c-ink)" font-weight="700" text-anchor="middle">use</text><text x="260" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-muted)" text-anchor="middle">{ read or write }</text><rect x="376" y="40" width="128" height="52" rx="8" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="2"/><text x="440" y="62" font-family="Source Serif 4, Georgia, serif" font-size="13" fill="var(--c-ink)" font-weight="700" text-anchor="middle">close</text><text x="440" y="80" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-muted)" text-anchor="middle">Java does this</text><line x1="144" y1="66" x2="192" y2="66" stroke="var(--c-muted)" stroke-width="1.5"/><polyline points="185.0,69.8 192,66 185.0,62.2" fill="none" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="324" y1="58" x2="372" y2="58" stroke="var(--c-muted)" stroke-width="1.5"/><polyline points="365.0,61.8 372,58 365.0,54.2" fill="none" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="348" y="46" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-muted)" text-anchor="middle">it ends</text><path d="M324 78 C 340 112, 356 112, 372 80" fill="none" stroke="var(--c-accent)" stroke-width="1.8"/><line x1="366" y1="88" x2="372" y2="80" stroke="var(--c-accent)" stroke-width="1.8"/><polyline points="370.9,87.9 372,80 364.7,83.3" fill="none" stroke="var(--c-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="348" y="124" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-accent)" font-weight="700" text-anchor="middle">or it throws</text><text x="16" y="152" font-family="Inter, sans-serif" font-size="12" fill="var(--c-muted)">Either way the file is closed, and nothing is left half written or locked.</text></svg></p>
+<h3 id="reading-what-someone-else-wrote">Reading what someone else wrote<a class="headerlink" href="#reading-what-someone-else-wrote" title="Link to this section">&para;</a></h3>
+<p>A file you did not write can contain anything. The careful way to read the warehouse file is one line at a time, with a plan for each kind of problem:</p>
+<ul>
+<li>A line that cannot be read, such as a price with a letter in it, is set aside and reported. The next line is read as usual.</li>
+<li>A line that is fine but describes something the shop refuses, such as a delivery to an address the shop does not serve, is a refusal. It is reported too, separately, because a different person has to deal with it.</li>
+<li>A file that is missing altogether stops the whole job. There is nothing to read, and whoever started the job has to be told.</li>
+</ul>
+<p>The same shape appears all around you:</p>
+<ul>
+<li><strong>A spreadsheet</strong> can be saved as CSV, a text file that any program can open, or in its own binary format, which keeps the formulas and the colours.</li>
+<li><strong>A photo</strong> is a binary file. Opening it in a text editor shows nonsense.</li>
+<li><strong>A game</strong> saves your progress when you quit and loads it when you start again.</li>
+</ul>
+<h2 id="naming-it">Naming it<a class="headerlink" href="#naming-it" title="Link to this section">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title">Definitions</p>
+<p><strong>File and path.</strong> A file is named data on a disk. A path says where it is, such as <code>data/bank.csv</code>. A relative path like this one starts from the program's working directory.</p>
+<p><strong>Text file.</strong> A file of characters, organised in lines. <strong>CSV</strong> (comma-separated values) is a text format with one record per line and the fields separated by commas.</p>
+<p><strong>Binary file.</strong> A file of bytes that only the program that wrote it knows how to read. With <code>DataOutputStream</code>, each value is written as its bytes, and <code>DataInputStream</code> reads them back in the same order.</p>
+<p><strong>Serialization.</strong> Writing whole objects to a file, and reading them back, with <code>ObjectOutputStream</code> and <code>ObjectInputStream</code>. Every class involved must implement <code>Serializable</code>.</p>
+<p><strong><code>IOException</code>.</strong> The checked exception for anything that goes wrong outside the program while reading or writing: a missing file, a full disk, no permission.</p>
+<p><strong>try-with-resources.</strong> A <code>try</code> that opens a resource, such as a file, in brackets after <code>try</code>. Java closes it when the block ends, whether it ends normally or with an exception.</p>
+</div>
+<h2 id="in-our-bank">In our bank<a class="headerlink" href="#in-our-bank" title="Link to this section">&para;</a></h2>
+<h3 id="a-class-for-saving">A class for saving<a class="headerlink" href="#a-class-for-saving" title="Link to this section">&para;</a></h3>
+<p>Saving and loading is a job of its own, so it gets a class of its own, as week 6 asked. <code>Bank</code>, <code>Customer</code> and <code>Account</code> know nothing about files. <code>BankStorage</code> knows where the files are, and how each one is written:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">BankStorage</span><span class="p">(</span><span class="n">Path</span><span class="w"> </span><span class="n">folder</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">folder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">folder</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">textFile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">folder</span><span class="p">.</span><span class="na">resolve</span><span class="p">(</span><span class="s">"bank.csv"</span><span class="p">);</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">binaryFile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">folder</span><span class="p">.</span><span class="na">resolve</span><span class="p">(</span><span class="s">"bank.dat"</span><span class="p">);</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">snapshotFile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">folder</span><span class="p">.</span><span class="na">resolve</span><span class="p">(</span><span class="s">"bank.ser"</span><span class="p">);</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p><code>Path.of("data")</code> in <code>ConsoleApp</code> gives the folder. <code>resolve</code> adds a file name to it.</p>
+<h3 id="text-a-csv-file">Text: a CSV file<a class="headerlink" href="#text-a-csv-file" title="Link to this section">&para;</a></h3>
+<p>The text file has three kinds of line, and the first field says which:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>BANK,Bank of Tirana
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>CUSTOMER,C-1001,Ada Lovelace
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>ACCOUNT,C-1001,AC-1001,CHECKING,500.00
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>ACCOUNT,C-1001,AC-1002,SAVINGS,2000.00
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>CUSTOMER,C-1002,Alan Turing
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>ACCOUNT,C-1002,AC-1003,CHECKING,2500.00
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>ACCOUNT,C-1002,AC-1004,TERM_DEPOSIT,5000.00
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>CUSTOMER,C-1003,Grace Hopper
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>ACCOUNT,C-1003,AC-1005,SAVINGS,1200.00
+</span></code></pre></div>
+<p>Writing it walks the bank, the customers and their accounts, and writes one line for each:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">saveText</span><span class="p">(</span><span class="n">Bank</span><span class="w"> </span><span class="n">bank</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">        </span><span class="n">Files</span><span class="p">.</span><span class="na">createDirectories</span><span class="p">(</span><span class="n">folder</span><span class="p">);</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">BufferedWriter</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">.</span><span class="na">newBufferedWriter</span><span class="p">(</span><span class="n">textFile</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="s">"BANK,"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">bank</span><span class="p">.</span><span class="na">getName</span><span class="p">());</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="na">newLine</span><span class="p">();</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Customer</span><span class="w"> </span><span class="n">customer</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">bank</span><span class="p">.</span><span class="na">getCustomers</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">                </span><span class="n">out</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="s">"CUSTOMER,"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">customer</span><span class="p">.</span><span class="na">getCustomerId</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">","</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">                        </span><span class="o">+</span><span class="w"> </span><span class="n">customer</span><span class="p">.</span><span class="na">getName</span><span class="p">());</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">                </span><span class="n">out</span><span class="p">.</span><span class="na">newLine</span><span class="p">();</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">                </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Account</span><span class="w"> </span><span class="n">account</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">customer</span><span class="p">.</span><span class="na">getAccounts</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">                    </span><span class="n">out</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="n">String</span><span class="p">.</span><span class="na">join</span><span class="p">(</span><span class="s">","</span><span class="p">,</span><span class="w"> </span><span class="s">"ACCOUNT"</span><span class="p">,</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">                            </span><span class="n">customer</span><span class="p">.</span><span class="na">getCustomerId</span><span class="p">(),</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">                            </span><span class="n">account</span><span class="p">.</span><span class="na">getAccountNumber</span><span class="p">(),</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">                            </span><span class="n">account</span><span class="p">.</span><span class="na">getType</span><span class="p">().</span><span class="na">name</span><span class="p">(),</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">                            </span><span class="n">money</span><span class="p">(</span><span class="n">account</span><span class="p">.</span><span class="na">getBalance</span><span class="p">())));</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="w">                    </span><span class="n">out</span><span class="p">.</span><span class="na">newLine</span><span class="p">();</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="w">                </span><span class="p">}</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p>The <code>try (...)</code> is a try-with-resources. <code>out</code> is opened inside the brackets, and Java closes it at the closing brace of the block, whatever happens inside. The method declares <code>throws IOException</code> and does not catch it: <code>BankStorage</code> cannot fix a full disk, and its caller decides what to tell the person.</p>
+<p><code>getType().name()</code> writes the enum constant as it is spelled in the code, <code>CHECKING</code>. Loading turns it back with <code>AccountType.valueOf</code>.</p>
+<p>Loading reads the file one line at a time:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Bank</span><span class="w"> </span><span class="nf">loadText</span><span class="p">()</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">        </span><span class="n">Bank</span><span class="w"> </span><span class="n">bank</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">BufferedReader</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">.</span><span class="na">newBufferedReader</span><span class="p">(</span><span class="n">textFile</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">line</span><span class="p">;</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">lineNumber</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">readLine</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">                </span><span class="n">lineNumber</span><span class="o">++</span><span class="p">;</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">line</span><span class="p">.</span><span class="na">isBlank</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">                    </span><span class="k">continue</span><span class="p">;</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">                </span><span class="p">}</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">                </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">                    </span><span class="n">bank</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readLine</span><span class="p">(</span><span class="n">bank</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="p">);</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">IllegalArgumentException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">                    </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IOException</span><span class="p">(</span><span class="n">textFile</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", line "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">lineNumber</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">                            </span><span class="o">+</span><span class="w"> </span><span class="s">": "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">(),</span><span class="w"> </span><span class="n">e</span><span class="p">);</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">                </span><span class="p">}</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">bank</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IOException</span><span class="p">(</span><span class="n">textFile</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" has no BANK line."</span><span class="p">);</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">        </span><span class="n">moveCountersPast</span><span class="p">(</span><span class="n">bank</span><span class="p">);</span>
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">bank</span><span class="p">;</span>
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p><code>readLine()</code> returns the next line, or <code>null</code> at the end of the file. <code>readLine(bank, line)</code> looks at the first field and builds a bank, a customer or an account. If a line is damaged, <code>readLine</code> throws an <code>IllegalArgumentException</code>. For our own save file, a damaged line means the file cannot be trusted, so loading stops. The exception is turned into an <code>IOException</code> that names the file and the line, and keeps the original exception as its <em>cause</em>, the last argument. Change <code>2500.00</code> to <code>25OO.00</code> in the file and start the program:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Could not read the saved bank: data/bank.csv, line 6: not a number: 25OO.00
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Starting with three sample customers.
+</span></code></pre></div>
+<h3 id="binary-dataoutputstream">Binary: DataOutputStream<a class="headerlink" href="#binary-dataoutputstream" title="Link to this section">&para;</a></h3>
+<p>The binary file holds the same data as bytes. Before each list, the method writes how many items follow, so the reader knows how many to read:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">saveBinary</span><span class="p">(</span><span class="n">Bank</span><span class="w"> </span><span class="n">bank</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">        </span><span class="n">Files</span><span class="p">.</span><span class="na">createDirectories</span><span class="p">(</span><span class="n">folder</span><span class="p">);</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">DataOutputStream</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DataOutputStream</span><span class="p">(</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">                </span><span class="k">new</span><span class="w"> </span><span class="n">BufferedOutputStream</span><span class="p">(</span><span class="n">Files</span><span class="p">.</span><span class="na">newOutputStream</span><span class="p">(</span><span class="n">binaryFile</span><span class="p">))))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="na">writeUTF</span><span class="p">(</span><span class="n">bank</span><span class="p">.</span><span class="na">getName</span><span class="p">());</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">            </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Customer</span><span class="o">&gt;</span><span class="w"> </span><span class="n">customers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bank</span><span class="p">.</span><span class="na">getCustomers</span><span class="p">();</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="na">writeInt</span><span class="p">(</span><span class="n">customers</span><span class="p">.</span><span class="na">size</span><span class="p">());</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Customer</span><span class="w"> </span><span class="n">customer</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">customers</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">                </span><span class="n">out</span><span class="p">.</span><span class="na">writeUTF</span><span class="p">(</span><span class="n">customer</span><span class="p">.</span><span class="na">getCustomerId</span><span class="p">());</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">                </span><span class="n">out</span><span class="p">.</span><span class="na">writeUTF</span><span class="p">(</span><span class="n">customer</span><span class="p">.</span><span class="na">getName</span><span class="p">());</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">                </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Account</span><span class="o">&gt;</span><span class="w"> </span><span class="n">accounts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">customer</span><span class="p">.</span><span class="na">getAccounts</span><span class="p">();</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">                </span><span class="n">out</span><span class="p">.</span><span class="na">writeInt</span><span class="p">(</span><span class="n">accounts</span><span class="p">.</span><span class="na">size</span><span class="p">());</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">                </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Account</span><span class="w"> </span><span class="n">account</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">accounts</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">                    </span><span class="n">out</span><span class="p">.</span><span class="na">writeUTF</span><span class="p">(</span><span class="n">account</span><span class="p">.</span><span class="na">getAccountNumber</span><span class="p">());</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">                    </span><span class="n">out</span><span class="p">.</span><span class="na">writeUTF</span><span class="p">(</span><span class="n">account</span><span class="p">.</span><span class="na">getType</span><span class="p">().</span><span class="na">name</span><span class="p">());</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">                    </span><span class="n">out</span><span class="p">.</span><span class="na">writeDouble</span><span class="p">(</span><span class="n">account</span><span class="p">.</span><span class="na">getBalance</span><span class="p">());</span>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">                </span><span class="p">}</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p>Nothing in the file says where one value ends and the next begins. The only description of the format is this method, and <code>loadBinary</code> must make the same calls in the same order: <code>readUTF</code>, <code>readInt</code>, then for each customer <code>readUTF</code> twice, and so on. Read one value in a different order and every value after it is wrong.</p>
+<h3 id="a-snapshot-objectoutputstream">A snapshot: ObjectOutputStream<a class="headerlink" href="#a-snapshot-objectoutputstream" title="Link to this section">&para;</a></h3>
+<p>The third way is the shortest:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">saveSnapshot</span><span class="p">(</span><span class="n">Bank</span><span class="w"> </span><span class="n">bank</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">        </span><span class="n">Files</span><span class="p">.</span><span class="na">createDirectories</span><span class="p">(</span><span class="n">folder</span><span class="p">);</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">ObjectOutputStream</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ObjectOutputStream</span><span class="p">(</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">                </span><span class="k">new</span><span class="w"> </span><span class="n">BufferedOutputStream</span><span class="p">(</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">                        </span><span class="n">Files</span><span class="p">.</span><span class="na">newOutputStream</span><span class="p">(</span><span class="n">snapshotFile</span><span class="p">))))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="na">writeObject</span><span class="p">(</span><span class="n">bank</span><span class="p">);</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p>One call writes the bank, its list of customers, every customer, and every account each of them holds. Java follows every reference and writes every object it reaches. For that, each class must say it agrees to be written:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">public</span><span class="w"> </span><span class="kd">abstract</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Account</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">        </span><span class="kd">implements</span><span class="w"> </span><span class="n">HasBalance</span><span class="p">,</span><span class="w"> </span><span class="n">Comparable</span><span class="o">&lt;</span><span class="n">Account</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">Serializable</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">serialVersionUID</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1L</span><span class="p">;</span>
+</span></code></pre></div>
+<p><code>Serializable</code> is an interface with no methods at all. Implementing it only says <em>this class may be written</em>. <code>serialVersionUID</code> is a version number for the class. If the class changes and the number does not match the one in the file, Java refuses to read the file, instead of loading something that no longer fits.</p>
+<p>Reading a snapshot builds the objects without running their constructors, and <code>static</code> fields are never saved, because they belong to the class and not to any object. So after any load, <code>BankStorage</code> moves the two id counters past every id it has just read:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">moveCountersPast</span><span class="p">(</span><span class="n">Bank</span><span class="w"> </span><span class="n">bank</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Customer</span><span class="w"> </span><span class="n">customer</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">bank</span><span class="p">.</span><span class="na">getCustomers</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">            </span><span class="n">Customer</span><span class="p">.</span><span class="na">noteIdInUse</span><span class="p">(</span><span class="n">customer</span><span class="p">.</span><span class="na">getCustomerId</span><span class="p">());</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Account</span><span class="w"> </span><span class="n">account</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">customer</span><span class="p">.</span><span class="na">getAccounts</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">                </span><span class="n">Account</span><span class="p">.</span><span class="na">noteNumberInUse</span><span class="p">(</span><span class="n">account</span><span class="p">.</span><span class="na">getAccountNumber</span><span class="p">());</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p>Without this, the next account opened after a restart would get the number <code>AC-1001</code>, which Ada already has.</p>
+<h3 id="three-files-compared">Three files, compared<a class="headerlink" href="#three-files-compared" title="Link to this section">&para;</a></h3>
+<p>Option 8 in the console saves the bank three ways, and reads each file back to check it:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>Saved the bank three ways:
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  data/bank.csv    307 bytes   read back: 3 customers, 11200.00 EUR
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  data/bank.dat    234 bytes   read back: 3 customers, 11200.00 EUR
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  data/bank.ser    790 bytes   read back: 3 customers, 11200.00 EUR
+</span></code></pre></div>
+<p><svg viewBox="0 0 520 176" role="img" xmlns="http://www.w3.org/2000/svg"><title>The size of the bank saved three ways</title><desc>bank.csv, text, 307 bytes. bank.dat, binary with DataOutputStream, 234 bytes. bank.ser, a snapshot with ObjectOutputStream, 790 bytes.</desc><text x="16" y="28" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-ink)" font-weight="700">bank.csv</text><text x="16" y="43" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-muted)">text: any editor reads it</text><rect x="176" y="16" width="92.1" height="20" rx="4" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1.5"/><text x="276.1" y="30" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-accent)" font-weight="700">307 bytes</text><text x="16" y="74" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-ink)" font-weight="700">bank.dat</text><text x="16" y="89" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-muted)">binary: DataOutputStream</text><rect x="176" y="62" width="70.2" height="20" rx="4" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1.5"/><text x="254.2" y="76" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-accent)" font-weight="700">234 bytes</text><text x="16" y="120" font-family="JetBrains Mono, monospace" font-size="11.5" fill="var(--c-ink)" font-weight="700">bank.ser</text><text x="16" y="135" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-muted)">snapshot: ObjectOutputStream</text><rect x="176" y="108" width="237.0" height="20" rx="4" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1.5"/><text x="421.0" y="122" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--c-accent)" font-weight="700">790 bytes</text><text x="16" y="166" font-family="Inter, sans-serif" font-size="12" fill="var(--c-muted)">The same bank, three ways. The snapshot also stores the names of the classes.</text></svg></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Text (CSV)</th>
+<th>Binary</th>
+<th>Snapshot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A person can read it</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Another program can read it</td>
+<td>yes</td>
+<td>only if it knows the order</td>
+<td>only a Java program with the same classes</td>
+</tr>
+<tr>
+<td>Code to write</td>
+<td>the most</td>
+<td>some</td>
+<td>the least</td>
+</tr>
+<tr>
+<td>Breaks when a class changes</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="loading-at-start">Loading at start<a class="headerlink" href="#loading-at-start" title="Link to this section">&para;</a></h3>
+<p><code>ConsoleApp</code> loads the text file when the program starts:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">Bank</span><span class="w"> </span><span class="nf">loadOrStart</span><span class="p">(</span><span class="n">BankStorage</span><span class="w"> </span><span class="n">storage</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">            </span><span class="n">Bank</span><span class="w"> </span><span class="n">bank</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">storage</span><span class="p">.</span><span class="na">loadText</span><span class="p">();</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Loaded "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">bank</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" from "</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">                    </span><span class="o">+</span><span class="w"> </span><span class="n">storage</span><span class="p">.</span><span class="na">getTextFile</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"."</span><span class="p">);</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">();</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">bank</span><span class="p">;</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">NoSuchFileException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"No saved bank yet. Starting with three "</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">                    </span><span class="o">+</span><span class="w"> </span><span class="s">"sample customers."</span><span class="p">);</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">IOException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Could not read the saved bank: "</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">                    </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Starting with three sample customers."</span><span class="p">);</span>
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="w">        </span><span class="n">Bank</span><span class="w"> </span><span class="n">bank</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Bank</span><span class="p">(</span><span class="s">"Bank of Tirana"</span><span class="p">);</span>
+</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="w">        </span><span class="n">seed</span><span class="p">(</span><span class="n">bank</span><span class="p">);</span>
+</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">bank</span><span class="p">;</span>
+</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p>The first time, there is no file yet, and Java throws <code>NoSuchFileException</code>, which is one kind of <code>IOException</code>. That is not an error on the first run, so it gets its own, calm message. Any other <code>IOException</code> means the file is there but cannot be read. Both cases end the same way, with the sample customers. The specific <code>catch</code> comes first, for the reason you met last lecture.</p>
+<h3 id="real-data-a-file-of-transactions">Real data: a file of transactions<a class="headerlink" href="#real-data-a-file-of-transactions" title="Link to this section">&para;</a></h3>
+<p>The lecture code includes <code>data/transactions.csv</code>: 299 transactions from December, in the format a bank's other systems might send:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>date,type,from,to,amount
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>2026-12-01,DEPOSIT,,AC-1004,282.00
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>2026-12-01,WITHDRAWAL,AC-1005,,1150.00
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>2026-12-01,TRANSFER,AC-1001,AC-1002,327.50
+</span></code></pre></div>
+<p>Some of its lines are broken on purpose. This is the warehouse file from the story, and it is read the careful way, one line at a time, each with its own <code>try</code>:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">ImportReport</span><span class="w"> </span><span class="nf">importTransactions</span><span class="p">(</span><span class="n">Bank</span><span class="w"> </span><span class="n">bank</span><span class="p">,</span><span class="w"> </span><span class="n">Path</span><span class="w"> </span><span class="n">file</span><span class="p">)</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">            </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">        </span><span class="n">ImportReport</span><span class="w"> </span><span class="n">report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ImportReport</span><span class="p">();</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">BufferedReader</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">.</span><span class="na">newBufferedReader</span><span class="p">(</span><span class="n">file</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">readLine</span><span class="p">();</span><span class="w">       </span><span class="c1">// the header</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">lineNumber</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">            </span><span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">readLine</span><span class="p">())</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">                </span><span class="n">lineNumber</span><span class="o">++</span><span class="p">;</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">line</span><span class="p">.</span><span class="na">isBlank</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">                    </span><span class="k">continue</span><span class="p">;</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">                </span><span class="p">}</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="w">                </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="w">                    </span><span class="n">apply</span><span class="p">(</span><span class="n">bank</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="p">);</span>
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">                    </span><span class="n">report</span><span class="p">.</span><span class="na">recordApplied</span><span class="p">();</span>
+</span><span id="__span-12-15"><a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">BankException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-16"><a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a><span class="w">                    </span><span class="n">report</span><span class="p">.</span><span class="na">recordRefused</span><span class="p">(</span><span class="n">lineNumber</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+</span><span id="__span-12-17"><a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a><span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">IllegalArgumentException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-18"><a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a><span class="w">                    </span><span class="n">report</span><span class="p">.</span><span class="na">recordBroken</span><span class="p">(</span><span class="n">lineNumber</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+</span><span id="__span-12-19"><a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a><span class="w">                </span><span class="p">}</span>
+</span><span id="__span-12-20"><a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-12-21"><a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-12-22"><a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">report</span><span class="p">;</span>
+</span><span id="__span-12-23"><a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+<p>Three outcomes, three places in the code:</p>
+<ul>
+<li><code>apply</code> works, and the line counts as applied.</li>
+<li>The bank refuses, with one of the <code>BankException</code>s from the last lecture. That is a real transaction the bank said no to.</li>
+<li>The line itself is broken, and parsing it throws an <code>IllegalArgumentException</code>. That is bad data, and someone has to fix the file.</li>
+</ul>
+<p>A missing file is an <code>IOException</code>. It is not caught here, because nothing in this method can fix it. It goes to the caller, the console, which tells the person.</p>
+<p><svg viewBox="0 0 520 238" role="img" xmlns="http://www.w3.org/2000/svg"><title>Importing a file of transactions line by line</title><desc>The file transactions.csv has 299 lines, and each line gets its own try. 280 are applied. 14 are refused, because the bank threw a BankException. 5 are broken lines, which threw an IllegalArgumentException.</desc><rect x="16" y="70" width="120" height="62" rx="8" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="2"/><text x="76" y="94" font-family="JetBrains Mono, monospace" font-size="9.5" fill="var(--c-ink)" font-weight="700" text-anchor="middle">transactions.csv</text><text x="76" y="112" font-family="Inter, sans-serif" font-size="11" fill="var(--c-muted)" text-anchor="middle">299 lines</text><text x="76" y="124" font-family="Inter, sans-serif" font-size="9.5" fill="var(--c-accent)" font-weight="600" text-anchor="middle">one try each</text><line x1="136" y1="101" x2="210" y2="42" stroke="var(--c-muted)" stroke-width="1.5"/><polyline points="206.9,49.4 210,42 202.1,43.4" fill="none" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="214" y="14" width="290" height="56" rx="8" fill="var(--c-raised)" stroke="var(--c-accent)" stroke-width="1.8"/><text x="230" y="38" font-family="Source Serif 4, Georgia, serif" font-size="13" fill="var(--c-ink)" font-weight="700">Applied</text><text x="490" y="40" font-family="JetBrains Mono, monospace" font-size="18" fill="var(--c-accent)" font-weight="700" text-anchor="end">280</text><text x="230" y="57" font-family="Inter, sans-serif" font-size="10" fill="var(--c-muted)">the bank did it</text><line x1="136" y1="101" x2="210" y2="108" stroke="var(--c-muted)" stroke-width="1.5"/><polyline points="202.6,111.2 210,108 203.4,103.5" fill="none" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="214" y="80" width="290" height="56" rx="8" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="1.8"/><text x="230" y="104" font-family="Source Serif 4, Georgia, serif" font-size="13" fill="var(--c-ink)" font-weight="700">Refused</text><text x="490" y="106" font-family="JetBrains Mono, monospace" font-size="18" fill="var(--c-ink)" font-weight="700" text-anchor="end">14</text><text x="230" y="123" font-family="Inter, sans-serif" font-size="10" fill="var(--c-muted)">BankException: the bank said no</text><line x1="136" y1="101" x2="210" y2="174" stroke="var(--c-muted)" stroke-width="1.5"/><polyline points="202.3,171.8 210,174 207.7,166.3" fill="none" stroke="var(--c-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="214" y="146" width="290" height="56" rx="8" fill="var(--c-surface)" stroke="var(--c-muted)" stroke-width="1.8"/><text x="230" y="170" font-family="Source Serif 4, Georgia, serif" font-size="13" fill="var(--c-ink)" font-weight="700">Broken</text><text x="490" y="172" font-family="JetBrains Mono, monospace" font-size="18" fill="var(--c-muted)" font-weight="700" text-anchor="end">5</text><text x="230" y="189" font-family="Inter, sans-serif" font-size="10" fill="var(--c-muted)">IllegalArgumentException: bad data</text><text x="16" y="228" font-family="Inter, sans-serif" font-size="12" fill="var(--c-muted)">A missing file stops the whole import: that IOException goes to the caller.</text></svg></p>
+<p>Option 9 in the console, starting from the three sample customers:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>280 applied, 14 refused, 5 broken
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>Refused:
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  line 3: Savings account AC-1005 refused: a savings account must keep 100.00 EUR.
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>  line 28: Term deposit AC-1004 refused: a term deposit is locked until the end of its term.
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>  line 34: Current account AC-1001 holds 47.00 EUR, and this needs 373.00 EUR.
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>  ...
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>Broken:
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>  line 100: not a number: 12O.00
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>  line 157: unknown transaction type: REFUND
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>  line 209: expected 5 fields, found 4
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>  line 266: not a positive amount: -20.00
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>  line 292: the amount is missing
+</span></code></pre></div>
+<p>The exceptions from the last lecture are what make this possible. Each refusal arrives with its reason, so the report can say exactly what happened on each line.</p>
+<h2 id="common-mistakes">Common mistakes<a class="headerlink" href="#common-mistakes" title="Link to this section">&para;</a></h2>
+<div class="admonition mistake">
+<p class="admonition-title">Reading binary data in a different order</p>
+<p>Swap two lines in <code>loadBinary</code>, so that it reads the type before the number:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="w">                    </span><span class="n">AccountType</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AccountType</span><span class="p">.</span><span class="na">valueOf</span><span class="p">(</span><span class="n">in</span><span class="p">.</span><span class="na">readUTF</span><span class="p">());</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">                    </span><span class="n">String</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">in</span><span class="p">.</span><span class="na">readUTF</span><span class="p">();</span>
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>Could not save: java.io.IOException: data/bank.dat is damaged: No enum constant AccountType.AC-1001
+</span></code></pre></div>
+<p>The bytes of <code>AC-1001</code> were read as the name of a type. Here the mistake happened to be caught, because <code>AC-1001</code> is not a type. If both values had been numbers, the bank would have loaded with the wrong values and no error at all. Write and read in the same order, and keep the two methods next to each other.</p>
+</div>
+<div class="admonition mistake">
+<p class="admonition-title">Writing numbers with the computer's language settings</p>
+<p>On a computer set to Albanian, <code>String.format("%.2f", 500.0)</code> gives <code>500,00</code>, with a decimal comma. In a CSV file that comma splits the amount in two:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>ACCOUNT,C-1001,AC-1001,CHECKING,500,00
+</span></code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>Could not read the saved bank: data/bank.csv, line 3: expected 5 fields, found 6
+</span></code></pre></div>
+<p>A file is read by other programs and other computers, so it must not depend on the settings of the one that wrote it. <code>BankStorage</code> formats every amount with <code>Locale.ROOT</code>, which always writes a decimal point.</p>
+</div>
+<h2 id="the-bigger-picture">The bigger picture<a class="headerlink" href="#the-bigger-picture" title="Link to this section">&para;</a></h2>
+<p>Real CSV is a little harder than the bank's. A customer called <em>Lovelace, Ada</em> would add a comma to her line. Real CSV puts such a field in quotes, and libraries such as Apache Commons CSV read and write it properly.</p>
+<p>Most applications today use <strong>JSON</strong> for data they exchange: text, like CSV, but able to hold objects inside objects, such as a customer with a list of accounts. When the data grows, or many users change it at the same time, it goes into a <strong>database</strong>, which a program reads and writes with SQL. The ideas from this lecture stay the same: the data lives outside the program, something can always go wrong on the way, and every failure must be reported clearly.</p>
+<details class="note">
+<summary>Why snapshots are rarely used for real data</summary>
+<p>A snapshot is tied to the exact classes that wrote it. Add a field to <code>Account</code>, change <code>serialVersionUID</code>, and every saved file becomes unreadable. Reading a snapshot from an untrusted source is also a security risk, because it can create objects of any class on your computer, and Oracle's own security guidelines warn against it. It is still worth knowing: it shows what it takes to turn objects into bytes, and older programs use it.</p>
+</details>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Link to this section">&para;</a></h2>
+<ul>
+<li>Objects live only while the program runs. To keep them, a program writes their data to a file and builds the objects again from it.</li>
+<li>A text file can be read and fixed by people, and its values must be converted on every read. A binary file is read straight into values, and only in the order it was written. A snapshot writes whole objects, and only works with the same classes.</li>
+<li>Every file operation can throw <code>IOException</code>, a checked exception. Open files with try-with-resources, so they are closed on every path.</li>
+<li>Read data from outside one line at a time, give each line its own <code>try</code>, and keep refusals and broken lines apart.</li>
+</ul>
+<p><strong>Key terms:</strong> file, path, text file, CSV, binary file, <code>DataOutputStream</code>, serialization, <code>Serializable</code>, <code>IOException</code>, try-with-resources.</p>
+<h2 id="practice">Practice<a class="headerlink" href="#practice" title="Link to this section">&para;</a></h2>
+<p><strong>Quick checks.</strong></p>
+<ol>
+<li>What does <code>in.readLine()</code> return when there are no lines left?</li>
+<li><code>saveBinary</code> writes a name with <code>writeUTF</code> and then a balance with <code>writeDouble</code>. In which order must <code>loadBinary</code> read them?</li>
+<li>Why does <code>importTransactions</code> declare <code>throws IOException</code> instead of catching it?</li>
+<li>Remove <code>Serializable</code> from <code>Customer</code> and save. Which of the three files can still be written?</li>
+</ol>
+<details class="success">
+<summary>Answers</summary>
+<ol>
+<li><code>null</code>. That is what ends the <code>while</code> loop.</li>
+<li>The same order: <code>readUTF</code>, then <code>readDouble</code>.</li>
+<li>A missing or unreadable file stops the whole import, and nothing in that method can fix it. The caller, the console, can tell the person.</li>
+<li><code>bank.csv</code> and <code>bank.dat</code>, which only write values. The snapshot fails: <code>Could not save: java.io.NotSerializableException: Customer</code>.</li>
+</ol>
+</details>
+<div class="admonition verify">
+<p class="admonition-title">Coding exercise</p>
+<p>The import report is printed and then lost. Keep it.</p>
+<ol>
+<li>Add a method <code>saveReport(ImportReport report, Path file)</code> to <code>BankStorage</code>. It writes the summary line, then every refused line, then every broken line, to a text file.</li>
+<li>Use try-with-resources, and let <code>IOException</code> go to the caller.</li>
+<li>In <code>BankConsole.importTransactions</code>, save the report to <code>data/import-report.txt</code> after printing it.</li>
+<li>Open the file in an editor. Then rename <code>transactions.csv</code> and run the import again. Which exception do you get, and which line of your code throws it?</li>
+</ol>
+</div>
+<p><strong>Think about it.</strong></p>
+<ol>
+<li>
+<p><code>CheckingAccount</code> counts the withdrawals of the month, and none of the three files saves that count. After a restart, every current account has three free withdrawals again. Is that a bug? How would you save it in each format?</p>
+<details class="success">
+<summary>Hint</summary>
+<p>Decide first whether the count is part of the account, or only part of the current month. Then look at what the CSV line, the binary record and the snapshot would each need.</p>
+</details>
+</li>
+<li>
+<p>In the seminar you will save the university. Which classes need to be in the file, and in what order must the lines come, so that loading can rebuild every connection between them?</p>
+<details class="success">
+<summary>Hint</summary>
+<p>An <code>ACCOUNT</code> line names its customer, so the customer must already exist when the account is read. Look for the same kind of dependency between your courses, students and professors.</p>
+</details>
+</li>
+</ol>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Link to this section">&para;</a></h2>
+<p>The bank now explains its refusals and survives a restart. In the seminar you do the same for the university.</p>
+<div class="page-nav">
+<p><a class="page-nav__next" href="../">Back to the module</a></p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../exceptions/" class="md-footer__link md-footer__link--prev" aria-label="Previous: L9.1 Exceptions">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                L9.1 Exceptions
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../seminar-9/" class="md-footer__link md-footer__link--next" aria-label="Next: S9 Surviving a restart">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                S9 Surviving a restart
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Evis Plaku - Course Materials
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/evisp" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.path", "navigation.top", "navigation.footer", "toc.follow", "search.highlight", "search.suggest", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/key-concepts.js"></script>
+      
+    
+  </body>
+</html>
