@@ -164,3 +164,41 @@ open(OUT + 'module-2.svg', 'w').write(svg_wide(
     'Gaps and contracts: an abstract class declares abstract methods, which a template method calls; an interface is a contract, '
     'Comparable is one from Java that gives a class its own order, and a Comparator supplies other orders.', m2))
 print('maps written')
+
+# ---------------------------------------------------------------- module 3
+# Week 9 fills the first three columns. Later weeks add columns to the right.
+A3, B3, C3 = 20, 270, 520
+
+m3 = [
+    col_label(A3, 'Failing clearly', 'week 9', 'exception'),
+    col_label(B3, 'Two kinds', 'week 9', 'checked-exception'),
+    col_label(C3, 'Files', 'week 9', 'io-files'),
+    # module 3, column A
+    down('exception throw-throws', A3, 44, 124, 'is sent with'),
+    down('throw-throws try-catch', A3, 124, 204, 'ends in'),
+    down('try-catch stack-trace', A3, 204, 284, 'if never caught'),
+    node('exception', A3, 44, 'Exception', 'an object that says why', w=W, accent=True),
+    node('throw-throws', A3, 124, 'throw / throws', 'send it up, declare it', w=W, mono=True),
+    node('try-catch', A3, 204, 'try / catch', 'handle it here', w=W, mono=True),
+    node('stack-trace', A3, 284, 'Stack trace', 'who called whom', w=W),
+    # module 3, column B
+    edge('exception checked-exception', [(A3 + W, 66), (B3 - 2, 66)], 'expected', (A3 + W + B3) / 2, 60),
+    edge('exception unchecked-exception', [(A3 + W, 82), (B3 - 2, 226)], 'a mistake', A3 + W + 8, 120, 'start'),
+    down('checked-exception custom-exception', B3, 44, 124, 'yours, e.g.'),
+    node('checked-exception', B3, 44, 'Checked', 'catch it or declare it', w=W),
+    node('custom-exception', B3, 124, 'Your own exception', 'extends Exception', w=W),
+    node('unchecked-exception', B3, 204, 'Unchecked', 'fix the code', w=W),
+    # module 3, column C
+    edge('checked-exception try-with-resources', [(B3 + W, 66), (C3 - 2, 66)], 'IOException', (B3 + W + C3) / 2, 60),
+    down('try-with-resources io-files', C3, 44, 124, 'opens and closes'),
+    down('io-files serialization', C3, 124, 204, 'or whole objects'),
+    node('try-with-resources', C3, 44, 'try-with-resources', 'always closes the file', w=W, accent=True),
+    node('io-files', C3, 124, 'Text and binary', 'characters or bytes', w=W),
+    node('serialization', C3, 204, 'Serialization', 'Serializable objects', w=W),
+]
+open(OUT + 'module-3.svg', 'w').write(svg_wide(
+    720, 350, 'How the Module 3 concepts connect',
+    'Failing clearly: an exception is sent with throw and declared with throws, ends in a try and catch, and prints a stack '
+    'trace if it is never caught. Two kinds: a problem the program expects is a checked exception, and your own exceptions '
+    'are usually checked; a mistake is an unchecked one. Files: an IOException is checked; try-with-resources opens and '
+    'closes every file, which holds text or binary data, or whole objects with serialization.', m3))

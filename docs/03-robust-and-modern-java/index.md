@@ -19,7 +19,7 @@ Every week adds to the same bank from the lectures.
 -   **Lecture, two hours.** Two sessions, each with its own page, and code written live. The finished code is in the [lecture repository](https://github.com/evisp/java-oop-lectures), one folder per week.
 -   **Seminar, two hours.** You add the week's ideas to your [university system](../01-objects-and-state/university-system.md).
 -   **Slides.** One PDF per week, under each week below.
--   **Key Concepts.** Definitions and quick checks for revision, on the Key Concepts page for this module.
+-   **Key Concepts.** Definitions, a concept map and quick checks for revision, on the [Key Concepts page for this module](../key-concepts/module-3.md).
 
 <!-- =====================================================================
      RELEASING A WEEK ON THIS PAGE
@@ -30,7 +30,7 @@ Every week adds to the same bank from the lectures.
 
 ## Week 9. Exceptions and files
 
-<div class="grid cards locked" markdown>
+<div class="grid cards" markdown>
 
 -   :material-alert-octagon-outline:{ .lg .middle } **Exceptions**
 
@@ -38,8 +38,7 @@ Every week adds to the same bank from the lectures.
 
     Failing with a clear message instead of crashing, and making your own exceptions for the rules of your program.
 
-    Opens in week 9.
-    <!-- [:octicons-arrow-right-24: Lecture 1](exceptions.md) -->
+    [:octicons-arrow-right-24: Lecture 1](exceptions.md)
 
 -   :material-file-download-outline:{ .lg .middle } **Files**
 
@@ -47,8 +46,7 @@ Every week adds to the same bank from the lectures.
 
     Saving data and loading it back, as text you can read and as binary data a program reads quickly.
 
-    Opens in week 9.
-    <!-- [:octicons-arrow-right-24: Lecture 2](files.md) -->
+    [:octicons-arrow-right-24: Lecture 2](files.md)
 
 -   :material-laptop:{ .lg .middle } **Surviving a restart**
 
@@ -56,8 +54,7 @@ Every week adds to the same bank from the lectures.
 
     Save the university to a file, load it back, and handle every way that can go wrong.
 
-    Opens in week 9.
-    <!-- [:octicons-arrow-right-24: Seminar](seminar-9.md) -->
+    [:octicons-arrow-right-24: Seminar](seminar-9.md)
 
 -   :material-file-document-outline:{ .lg .middle } **Week 9 slides**
 
@@ -65,7 +62,7 @@ Every week adds to the same bank from the lectures.
 
     The concepts of the week, for revision.
 
-    Opens in week 9.
+    Slides open in week 9.
 
 </div>
 

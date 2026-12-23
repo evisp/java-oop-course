@@ -24,8 +24,20 @@ copyright: Copyright &copy; 2026 Evis Plaku - Course Materials
 # it, including seminars that are not listed separately.
 # ===========================================================================
 draft_docs: |
-  # Modules 3 and 4
-  03-robust-and-modern-java/
+  # Module 3, released one week at a time. Delete a week's lines to release it.
+  # week 10
+  03-robust-and-modern-java/maps-and-sets.md
+  03-robust-and-modern-java/ordered-collections.md
+  03-robust-and-modern-java/seminar-10.md
+  # week 11
+  03-robust-and-modern-java/lambdas.md
+  03-robust-and-modern-java/streams.md
+  03-robust-and-modern-java/seminar-11.md
+  # week 12
+  03-robust-and-modern-java/unit-testing.md
+  03-robust-and-modern-java/test-design.md
+  03-robust-and-modern-java/seminar-12.md
+  # Module 4
   04-building-an-application/
   # Sprint 2, released after Sprint 1 is graded
   projects/sprint-2.md
@@ -165,12 +177,12 @@ nav:
   # --- Module 3, weeks 9 to 12 ---------------------------------------------
   # Planned 23 December. If a week has to be cut, week 12 becomes one testing
   # session and the GUI starts in its second session.
-  # - Robust and Modern Java:
-  #     - Overview: 03-robust-and-modern-java/index.md
-  #     # week 9
-  #     - L9.1 Exceptions: 03-robust-and-modern-java/exceptions.md
-  #     - L9.2 Files: 03-robust-and-modern-java/files.md
-  #     - S9 Surviving a restart: 03-robust-and-modern-java/seminar-9.md
+  - Robust and Modern Java:
+      - Overview: 03-robust-and-modern-java/index.md
+      # week 9
+      - L9.1 Exceptions: 03-robust-and-modern-java/exceptions.md
+      - L9.2 Files: 03-robust-and-modern-java/files.md
+      - S9 Surviving a restart: 03-robust-and-modern-java/seminar-9.md
   #     # week 10
   #     - L10.1 Maps and Sets: 03-robust-and-modern-java/maps-and-sets.md
   #     - L10.2 Ordered Collections: 03-robust-and-modern-java/ordered-collections.md
@@ -208,6 +220,7 @@ nav:
       - Overview: key-concepts/index.md
       - Objects and State: key-concepts/module-1.md
       - Designing with Objects: key-concepts/module-2.md
+      - Robust and Modern Java: key-concepts/module-3.md
       - Commonly confused: key-concepts/commonly-confused.md
 
   - Build It Yourself:

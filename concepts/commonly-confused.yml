@@ -13,6 +13,7 @@
 modules:
   module-1: Objects and State
   module-2: Designing with Objects
+  module-3: Robust and Modern Java
 
 pairs:
 
@@ -518,3 +519,89 @@ pairs:
       answer: >-
         Zero. A sorted collection such as `TreeSet` treats zero as "the same
         element" and keeps only one of the two.
+
+  - id: checked-unchecked
+    title: Checked and unchecked exceptions
+    module: module-3
+    lecture: 03-robust-and-modern-java/exceptions.md
+    source: L9.1 Exceptions
+    a:
+      term: Checked
+      text: Extends Exception. The compiler makes every caller catch it or declare it.
+      code: |
+        class BankException
+                extends Exception
+    b:
+      term: Unchecked
+      text: Extends RuntimeException. The compiler does not check it.
+      code: |
+        throw new IllegalArgumentException(
+                "must be positive");
+    difference: >-
+      Use a checked exception for a problem the program expects and must have
+      a plan for, such as a refusal or a missing file. Use an unchecked one for
+      a mistake in the program, which should be fixed, not handled.
+    check:
+      question: >-
+        A transfer is refused because the savings account must keep 100 EUR.
+        Checked or unchecked, and why?
+      answer: >-
+        Checked. It is a normal part of banking, so every caller should have a
+        plan for it, and the compiler makes sure they do.
+
+  - id: throw-throws
+    title: "`throw` and `throws`"
+    module: module-3
+    lecture: 03-robust-and-modern-java/exceptions.md
+    source: L9.1 Exceptions
+    a:
+      term: "`throw`"
+      text: A statement. It stops the method and hands an exception to the caller.
+      code: |
+        throw new AccountNotFoundException(
+                number);
+    b:
+      term: "`throws`"
+      text: Part of a method header. It lists what the method may throw.
+      code: |
+        public void transfer(...)
+                throws BankException
+    difference: >-
+      `throw` does it, once, at the moment of failure. `throws` warns every
+      caller in advance that it may happen.
+    check:
+      question: >-
+        `Bank.transfer` contains no `throw` for a missing account, yet its
+        header lists `AccountNotFoundException`. Why?
+      answer: >-
+        `requireAccount` throws it, and `transfer` does not catch it. Every
+        checked exception that can pass through a method must be declared.
+
+  - id: text-binary
+    title: Text file and binary file
+    module: module-3
+    lecture: 03-robust-and-modern-java/files.md
+    source: L9.2 Files
+    a:
+      term: Text
+      text: Every value as characters, in lines. People can read and fix it.
+      code: |
+        ACCOUNT,C-1001,AC-1001,
+        CHECKING,500.00
+    b:
+      term: Binary
+      text: Every value as its bytes. Read in exactly the order it was written.
+      code: |
+        out.writeUTF(number);
+        out.writeDouble(balance);
+    difference: >-
+      Choose text when people or other programs must read the file. Choose
+      binary when only your program reads it and values must come back
+      exactly, with no conversion.
+    check:
+      question: >-
+        `loadBinary` reads the type before the account number. What happens?
+      answer: >-
+        Every value after that point is read as the wrong thing. Here the
+        account number is taken as a type name, and loading fails with
+        "No enum constant AccountType.AC-1001".

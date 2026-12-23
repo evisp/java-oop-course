@@ -39,6 +39,16 @@ New cards appear here in the same week as their lecture.
 
     [:octicons-arrow-right-24: Open the cards](module-2.md)
 
+-   :material-shield-check-outline:{ .lg .middle } **Robust and Modern Java**
+
+    ---
+
+    Exceptions and files, maps and sets, lambdas and streams, and unit testing.
+
+    <span class="kc-count">Module 3 · weeks 9 to 12 · <!-- kc:count module-3 --> concepts</span>
+
+    [:octicons-arrow-right-24: Open the cards](module-3.md)
+
 -   :material-compare-horizontal:{ .lg .middle } **Commonly confused**
 
     ---
@@ -52,14 +62,6 @@ New cards appear here in the same week as their lecture.
 </div>
 
 <div class="grid cards locked" markdown>
-
--   :material-shield-check-outline:{ .lg .middle } **Robust and Modern Java**
-
-    ---
-
-    Exceptions and files, maps and sets, lambdas and streams, and unit testing.
-
-    Opens in week 9.
 
 -   :material-application-outline:{ .lg .middle } **Building an Application**
 

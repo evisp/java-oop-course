@@ -1,0 +1,186 @@
+# Key Concepts, Module 3. Same fields as module-1.yml.
+# Cards for a lecture that is still in draft_docs stay hidden on the
+# public site.
+
+module: module-3
+page: key-concepts/module-3.md
+weeks:
+  9: Exceptions and files
+
+concepts:
+
+  - id: exception
+    term: Exception
+    week: 9
+    lecture: 03-robust-and-modern-java/exceptions.md
+    source: L9.1 Exceptions
+    definition: >-
+      An object that describes a failure. It carries a message, and it can
+      carry data about what went wrong, from the place that knows why to the
+      place that can do something about it.
+    example: |
+      throw new InsufficientFundsException(
+              getLabel(), total, balance);
+    confused: >-
+      **Returning `false`.** It says that something failed, but not what, so
+      the caller has to guess.
+    related: [throw-throws, try-catch, custom-exception]
+
+  - id: throw-throws
+    term: "`throw` and `throws`"
+    week: 9
+    lecture: 03-robust-and-modern-java/exceptions.md
+    source: L9.1 Exceptions
+    definition: >-
+      `throw` stops the method at once and hands an exception to the caller;
+      the rest of the method does not run. `throws`, in a method's header,
+      lists the checked exceptions the method can throw.
+    example: |
+      public Account requireAccount(String number)
+              throws AccountNotFoundException {
+          Account account = findAccount(number);
+          if (account == null) {
+              throw new AccountNotFoundException(number);
+          }
+          return account;
+      }
+    related: [exception, checked-exception, try-catch]
+
+  - id: try-catch
+    term: "`try` and `catch`"
+    week: 9
+    lecture: 03-robust-and-modern-java/exceptions.md
+    source: L9.1 Exceptions
+    definition: >-
+      Code that may fail runs inside `try`. If it throws, the rest of `try` is
+      skipped and the first `catch` whose type matches runs. Catch an
+      exception where something can be done about it, and put the most
+      specific `catch` first.
+    example: |
+      try {
+          bank.transfer(from, to, amount);
+      } catch (InsufficientFundsException e) {
+          System.out.println(e.getShortfall());
+      } catch (BankException e) {
+          System.out.println(e.getMessage());
+      }
+    confused: >-
+      **An empty `catch`.** It satisfies the compiler and hides the problem.
+      If a method cannot handle an exception, it should declare it instead.
+    related: [exception, throw-throws, stack-trace]
+
+  - id: checked-exception
+    term: Checked exception
+    week: 9
+    lecture: 03-robust-and-modern-java/exceptions.md
+    source: L9.1 Exceptions
+    definition: >-
+      A subclass of `Exception` that is not a `RuntimeException`. The compiler
+      makes every caller catch it or declare it. Used for problems a program
+      expects, such as a refusal or a missing file.
+    example: |
+      public class BankException extends Exception { ... }
+      // IOException is checked too
+    related: [unchecked-exception, custom-exception, io-files]
+
+  - id: unchecked-exception
+    term: Unchecked exception
+    week: 9
+    lecture: 03-robust-and-modern-java/exceptions.md
+    source: L9.1 Exceptions
+    definition: >-
+      A subclass of `RuntimeException`. The compiler does not check it. Used
+      for mistakes in the program, which should be fixed, not planned for.
+    example: |
+      if (amount <= 0) {
+          throw new IllegalArgumentException(
+                  "A transfer must be positive: " + amount);
+      }
+    related: [checked-exception, stack-trace]
+
+  - id: custom-exception
+    term: Your own exception
+    week: 9
+    lecture: 03-robust-and-modern-java/exceptions.md
+    source: L9.1 Exceptions
+    definition: >-
+      An ordinary class that extends `Exception` or one of its subclasses. It
+      names one kind of failure, and its fields can carry the data the
+      catcher needs. A shared parent lets one `catch` handle them all.
+    example: |
+      public class InsufficientFundsException
+              extends BankException {
+          private final double needed;
+          private final double available;
+          ...
+      }
+    related: [exception, checked-exception, inheritance]
+
+  - id: stack-trace
+    term: Stack trace
+    week: 9
+    lecture: 03-robust-and-modern-java/exceptions.md
+    source: L9.1 Exceptions
+    definition: >-
+      What Java prints when an exception is never caught. The first line names
+      the exception and its message. The next line is where it was thrown,
+      and each line below is the method that called the one above.
+    example: |
+      java.lang.IllegalArgumentException: ...
+          at Bank.transfer(Bank.java:122)
+          at BankConsole.transfer(BankConsole.java:166)
+          at ConsoleApp.main(ConsoleApp.java:29)
+    related: [unchecked-exception, try-catch]
+
+  - id: io-files
+    term: Text file and binary file
+    week: 9
+    lecture: 03-robust-and-modern-java/files.md
+    source: L9.2 Files
+    definition: >-
+      A text file stores every value as characters, in lines, and people can
+      read and fix it; CSV is one text format. A binary file stores each value
+      as its bytes, and must be read in exactly the order it was written.
+    example: |
+      ACCOUNT,C-1001,AC-1001,CHECKING,500.00   // text
+
+      out.writeUTF(account.getAccountNumber()); // binary
+      out.writeDouble(account.getBalance());
+    confused: >-
+      **Locale.** On a computer set to Albanian, `500.00` is formatted as
+      `500,00`, and the comma breaks a CSV line. Use `Locale.ROOT`.
+    related: [try-with-resources, serialization, checked-exception]
+
+  - id: try-with-resources
+    term: try-with-resources
+    week: 9
+    lecture: 03-robust-and-modern-java/files.md
+    source: L9.2 Files
+    definition: >-
+      A `try` that opens a resource, such as a file, in brackets. Java closes
+      it when the block ends, whether it ends normally or with an exception,
+      so nothing is left half-written or locked.
+    example: |
+      try (BufferedWriter out =
+              Files.newBufferedWriter(textFile)) {
+          out.write("BANK," + bank.getName());
+          out.newLine();
+      }
+    related: [io-files, try-catch]
+
+  - id: serialization
+    term: Serialization
+    week: 9
+    lecture: 03-robust-and-modern-java/files.md
+    source: L9.2 Files
+    definition: >-
+      Writing whole objects to a file with `ObjectOutputStream`, and reading
+      them back with `ObjectInputStream`. Every class involved must implement
+      `Serializable`. `static` fields are not saved, and the file breaks when
+      a class changes.
+    example: |
+      public class Bank
+              implements HasBalance, Serializable { ... }
+
+      out.writeObject(bank);
+    related: [io-files, interface]

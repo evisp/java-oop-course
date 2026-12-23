@@ -88,7 +88,7 @@ One class is easy. The skill is deciding how classes relate to each other, and k
 </div>
 </div>
 
-<div class="rm-step" data-state="locked" markdown>
+<div class="rm-step" data-state="open" markdown>
 <div class="rm-art">
 <svg viewBox="0 0 120 120" role="img" xmlns="http://www.w3.org/2000/svg"><title>An object protected and tested</title><desc>A rounded rectangle inside a dashed protective boundary, with a tick mark beside it, representing code that is guarded against failure and checked by tests.</desc><rect x="10" y="22" width="100" height="76" rx="12" fill="none" stroke="var(--c-accent)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7"/><rect x="26" y="38" width="68" height="44" rx="7" fill="var(--c-surface)" stroke="var(--c-border)" stroke-width="2"/><line x1="36" y1="52" x2="62" y2="52" stroke="var(--c-accent)" stroke-width="4.5" stroke-linecap="round"/><line x1="36" y1="64" x2="84" y2="64" stroke="var(--c-muted)" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/><line x1="36" y1="72" x2="70" y2="72" stroke="var(--c-muted)" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/><polyline points="78,88 85,95 99,80" fill="none" stroke="var(--c-accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </div>
@@ -111,8 +111,7 @@ Code that survives bad input, keeps its data, finds things without searching, an
 -   Write tests that prove your code works
 
 <div class="rm-foot" markdown>
-<span class="rm-when">Opens in week 9</span>
-<!-- [Open module](03-robust-and-modern-java/index.md){ .md-button } -->
+[Open module](03-robust-and-modern-java/index.md){ .md-button }
 <span class="rm-flag">Part of Sprint 2</span>
 </div>
 

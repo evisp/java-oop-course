@@ -1,0 +1,26 @@
+code,title,credits,semester,capacity
+CS101,Introduction to Programming,6,Fall,120
+CS102,Programming Fundamentals II,6,Spring,110
+MA101,Calculus I,6,Fall,120
+MA102,Linear Algebra,5,Fall
+CS201,Object-Oriented Programming,6,Fall,90
+CS202,Data Structures and Algorithms,6,Spring,90
+MA201,Discrete Mathematics,5,Spring,80
+CS210,Computer Architecture,5,Fall,60
+CS220;Databases;6;Fall;60
+CS230,Operating Systems,6,Spring,60
+CS101,Introduction to Programming,6,Fall,120
+CS240,Software Engineering,6,Fall,50
+CS250,Web Development,5,Spring,45
+CS305,Computer Networks,six,Spring,40
+CS310,Artificial Intelligence,6,Fall,40
+CS320,Human-Computer Interaction,5,Spring,35
+CS330,Computer Graphics,5,Fall,30
+CS340,Information Security,6,Spring,40
+CS350,Mobile Applications,5,Fall,35
+CS410,Machine Learning,6,Spring,0
+CS420,Natural Language Processing,6,Fall,30
+CS430,Robotics,6,Spring,25
+CS440,Cloud Computing,5,Fall,40
+CS450,Distributed Systems,6,Spring,30
+CS490,Capstone Project,10,Spring,60
