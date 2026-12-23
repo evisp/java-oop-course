@@ -6,6 +6,7 @@ module: module-3
 page: key-concepts/module-3.md
 weeks:
   9: Exceptions and files
+  10: Maps and sets
 
 concepts:
 
@@ -184,3 +185,180 @@ concepts:
 
       out.writeObject(bank);
     related: [io-files, interface]
+
+  - id: map
+    term: Map
+    week: 10
+    lecture: 03-robust-and-modern-java/maps-and-sets.md
+    source: L10.1 Maps and Sets
+    definition: >-
+      A collection of key-value pairs. Each key appears at most once, and the
+      map finds the value for a key without looking at the other entries.
+      `put` adds or replaces, `get` returns the value or `null`.
+    example: |
+      Map<String, Account> accountsByNumber =
+              new HashMap<>();
+      accountsByNumber.put(number, account);
+      Account found = accountsByNumber.get("AC-1003");
+    confused: >-
+      **A list of pairs.** A list can hold the same pairs, but finding one
+      means looking at every entry, and nothing stops a key appearing twice.
+    related: [hash-map, set, index]
+
+  - id: hash-map
+    term: "`HashMap`"
+    week: 10
+    lecture: 03-robust-and-modern-java/maps-and-sets.md
+    source: L10.1 Maps and Sets
+    definition: >-
+      The usual `Map`. The key's `hashCode` chooses a bucket, and the key's
+      `equals` finds the entry inside it. It finds a key as fast with ten
+      million entries as with ten, and keeps no particular order.
+    example: |
+      public Account findAccount(String accountNumber) {
+          return accountsByNumber.get(accountNumber);
+      }
+    confused: >-
+      **A `get` that cannot fail.** For a missing key it returns `null`, and
+      using that `null` throws a `NullPointerException`.
+    related: [map, hashcode, iteration-order]
+
+  - id: set
+    term: Set
+    week: 10
+    lecture: 03-robust-and-modern-java/maps-and-sets.md
+    source: L10.1 Maps and Sets
+    definition: >-
+      A collection in which every element appears at most once. `add`
+      returns `false` if an equal element is already there, and `contains`
+      answers in one step. `HashSet` is the usual one.
+    example: |
+      private final Set<String> appliedIds =
+              new HashSet<>();
+
+      if (appliedIds.contains(transaction.getId())) {
+          throw new DuplicateTransactionException(...);
+      }
+    confused: >-
+      **A list with a `contains` check.** It gives the same answer, but reads
+      the whole list every time, and nothing stops a duplicate being added
+      by another method.
+    related: [map, hashcode, list]
+
+  - id: map-counting
+    term: Counting with a map
+    week: 10
+    lecture: 03-robust-and-modern-java/maps-and-sets.md
+    source: L10.1 Maps and Sets
+    definition: >-
+      One key for each kind of thing, and its count as the value.
+      `getOrDefault` answers 0 for a key the map has not seen yet, so the
+      first one of each kind needs no special case.
+    example: |
+      String kind = reason.getClass().getSimpleName();
+      refusalsByReason.put(kind,
+              refusalsByReason.getOrDefault(kind, 0) + 1);
+    related: [map, sorted-collection]
+
+  - id: index
+    term: Index
+    week: 10
+    lecture: 03-robust-and-modern-java/maps-and-sets.md
+    source: L10.1 Maps and Sets
+    definition: >-
+      A second way of finding data that is stored somewhere else, usually a
+      map from a key to the object. It makes finding fast, and one class
+      must update it on every change, or the two copies disagree.
+    example: |
+      Account account =
+              owner.openAccount(type, openingBalance);
+      accountsByNumber.put(account.getAccountNumber(),
+              account);
+    confused: >-
+      **A copy of the objects.** An index holds references to the same
+      objects. What can go out of date is which objects it lists.
+    related: [map, responsibility]
+
+  - id: iteration-order
+    term: Iteration order
+    week: 10
+    lecture: 03-robust-and-modern-java/ordered-collections.md
+    source: L10.2 Ordered Collections
+    definition: >-
+      The order in which a collection hands back its contents in a loop. A
+      `HashMap` promises none, a `LinkedHashMap` keeps the order of `put`,
+      and a `TreeMap` keeps its keys sorted.
+    example: |
+      private final Map<String, Customer> customers =
+              new LinkedHashMap<>();
+    confused: >-
+      **A random order.** A `HashMap`'s order is not random, but it depends
+      on the hash codes, and it can change when the map grows.
+    related: [hash-map, sorted-collection]
+
+  - id: sorted-collection
+    term: "`TreeMap` and `TreeSet`"
+    week: 10
+    lecture: 03-robust-and-modern-java/ordered-collections.md
+    source: L10.2 Ordered Collections
+    definition: >-
+      A map or set that keeps its keys sorted, with their `compareTo` or a
+      `Comparator` given to the constructor. Two keys that compare as 0
+      count as the same key.
+    example: |
+      Map<AccountType, Double> totals = new TreeMap<>();
+      totals.put(type, totals.getOrDefault(type, 0.0)
+              + account.getBalance());
+    confused: >-
+      **Sorting a list once.** `Collections.sort` orders a list at one
+      moment. A `TreeMap` keeps every key in place as keys are added.
+    related: [comparable, comparator, iteration-order]
+
+  - id: queue
+    term: Queue
+    week: 10
+    lecture: 03-robust-and-modern-java/ordered-collections.md
+    source: L10.2 Ordered Collections
+    definition: >-
+      A collection that hands out its elements first in, first out. `offer`
+      adds at the back, `poll` takes from the front, and `peek` looks at the
+      front. `poll` and `peek` return `null` when it is empty.
+    example: |
+      scheduled.offer(transaction);
+
+      while (!scheduled.isEmpty()) {
+          Transaction transaction = scheduled.poll();
+          ...
+      }
+    related: [stack, deque]
+
+  - id: stack
+    term: Stack
+    week: 10
+    lecture: 03-robust-and-modern-java/ordered-collections.md
+    source: L10.2 Ordered Collections
+    definition: >-
+      A collection that hands out its elements last in, first out. `push`
+      adds on top, `pop` takes from the top, and `peek` looks at the top.
+      Undo and the call stack both work this way.
+    example: |
+      undoStack.push(transaction);
+
+      Transaction last = undoStack.peek();
+      ...
+      undoStack.pop();
+    related: [queue, deque, stack-trace]
+
+  - id: deque
+    term: "`Deque` and `ArrayDeque`"
+    week: 10
+    lecture: 03-robust-and-modern-java/ordered-collections.md
+    source: L10.2 Ordered Collections
+    definition: >-
+      A double-ended queue, which can add and remove at both ends.
+      `ArrayDeque` is the class to use for a queue and for a stack. The old
+      `java.util.Stack` class lets you change the middle too.
+    example: |
+      Queue<Transaction> scheduled = new ArrayDeque<>();
+      Deque<Transaction> undoStack = new ArrayDeque<>();
+    related: [queue, stack]

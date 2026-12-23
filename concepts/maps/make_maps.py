@@ -166,8 +166,9 @@ open(OUT + 'module-2.svg', 'w').write(svg_wide(
 print('maps written')
 
 # ---------------------------------------------------------------- module 3
-# Week 9 fills the first three columns. Later weeks add columns to the right.
-A3, B3, C3 = 20, 270, 520
+# Week 9 fills the first three columns, week 10 the next two. Later weeks
+# add columns to the right.
+A3, B3, C3, D3, E3 = 20, 270, 520, 770, 1020
 
 m3 = [
     col_label(A3, 'Failing clearly', 'week 9', 'exception'),
@@ -195,10 +196,36 @@ m3 = [
     node('try-with-resources', C3, 44, 'try-with-resources', 'always closes the file', w=W, accent=True),
     node('io-files', C3, 124, 'Text and binary', 'characters or bytes', w=W),
     node('serialization', C3, 204, 'Serialization', 'Serializable objects', w=W),
+    col_label(D3, 'Finding by key', 'week 10', 'map'),
+    col_label(E3, 'Order and turn', 'week 10', 'iteration-order'),
+    # module 3, column D
+    down('map hash-map', D3, 44, 124, 'found fast with'),
+    down('hash-map set', D3, 124, 204, 'keys only'),
+    edge('map map-counting', [(D3 + W, 72), (D3 + W + 12, 72), (D3 + W + 12, 316), (D3 + W + 2, 316)], 'to count', D3 + W + 8, 274, 'end'),
+    edge('map index', [(D3 + W, 80), (D3 + W + 24, 80), (D3 + W + 24, 396), (D3 + W + 2, 396)], 'as an index', D3 + W + 8, 360, 'end'),
+    node('map', D3, 44, 'Map', 'key -> value, one look', w=W, accent=True),
+    node('hash-map', D3, 124, 'HashMap', 'hashCode, then equals', w=W, mono=True),
+    node('set', D3, 204, 'Set', 'each one once', w=W),
+    node('map-counting', D3, 294, 'Counting', 'getOrDefault + 1', w=W),
+    node('index', D3, 374, 'Index', 'a second way in', w=W),
+    # module 3, column E
+    edge('map iteration-order', [(D3 + W, 58), (E3 - 2, 58)], 'order?', (D3 + W + E3) / 2, 52),
+    down('iteration-order sorted-collection', E3, 44, 124, 'or sorted'),
+    down('deque queue', E3, 214, 294, 'used as a'),
+    edge('deque stack', [(E3 + W, 236), (E3 + W + 12, 236), (E3 + W + 12, 396), (E3 + W + 2, 396)], 'or as a', E3 + W + 8, 360, 'end'),
+    node('iteration-order', E3, 44, 'Iteration order', 'none, put, or sorted', w=W, accent=True),
+    node('sorted-collection', E3, 124, 'TreeMap', 'keys kept sorted', w=W, mono=True),
+    node('deque', E3, 214, 'ArrayDeque', 'add and take at both ends', w=W, mono=True),
+    node('queue', E3, 294, 'Queue', 'first in, first out', w=W),
+    node('stack', E3, 374, 'Stack', 'last in, first out', w=W),
 ]
 open(OUT + 'module-3.svg', 'w').write(svg_wide(
-    720, 350, 'How the Module 3 concepts connect',
+    1240, 440, 'How the Module 3 concepts connect',
     'Failing clearly: an exception is sent with throw and declared with throws, ends in a try and catch, and prints a stack '
     'trace if it is never caught. Two kinds: a problem the program expects is a checked exception, and your own exceptions '
     'are usually checked; a mistake is an unchecked one. Files: an IOException is checked; try-with-resources opens and '
-    'closes every file, which holds text or binary data, or whole objects with serialization.', m3))
+    'closes every file, which holds text or binary data, or whole objects with serialization. '
+    'Finding by key: a map finds a value by its key in one look, fast with a HashMap, which uses hashCode and then equals; '
+    'a set keeps only the keys; a map is also used to count, and as an index. Order and turn: a map asks in which order '
+    'its keys come back, none, the order of put, or sorted with a TreeMap; an ArrayDeque is used as a queue, first in first '
+    'out, or as a stack, last in first out.', m3))

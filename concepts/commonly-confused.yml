@@ -605,3 +605,90 @@ pairs:
         Every value after that point is read as the wrong thing. Here the
         account number is taken as a type name, and loading fails with
         "No enum constant AccountType.AC-1001".
+
+  - id: list-set
+    title: List and Set
+    module: module-3
+    lecture: 03-robust-and-modern-java/maps-and-sets.md
+    source: L10.1 Maps and Sets
+    a:
+      term: List
+      text: Keeps the order you added in. May hold the same thing twice.
+      code: |
+        history.add(transaction);
+    b:
+      term: Set
+      text: Holds each thing once. add returns false for a duplicate.
+      code: |
+        appliedIds.add(
+                transaction.getId());
+    difference: >-
+      Use a list when the order matters or repeats are allowed, such as a
+      history. Use a set when the question is "is this one here?" and a
+      duplicate would be a mistake, such as ids already applied.
+    check:
+      question: >-
+        Why is the bank's history a `List<Transaction>`, while the applied ids
+        are a `Set<String>`?
+      answer: >-
+        The history is read in order, from oldest to newest. The ids are only
+        ever asked "already applied?", and must never repeat.
+
+  - id: hashmap-treemap
+    title: "`HashMap` and `TreeMap`"
+    module: module-3
+    lecture: 03-robust-and-modern-java/ordered-collections.md
+    source: L10.2 Ordered Collections
+    a:
+      term: "`HashMap`"
+      text: Finds keys with hashCode and equals. Promises no order.
+      code: |
+        Map<String, Account> accountsByNumber
+                = new HashMap<>();
+    b:
+      term: "`TreeMap`"
+      text: Keeps its keys sorted, with compareTo or a Comparator.
+      code: |
+        Map<AccountType, Double> totals
+                = new TreeMap<>();
+    difference: >-
+      Use a `HashMap` when you only look keys up. Use a `TreeMap` when you
+      also print or walk the keys in order. A `TreeMap` needs keys that can
+      be compared; a `HashMap` needs keys with `equals` and `hashCode`.
+    check:
+      question: >-
+        `totalsByType` uses a `TreeMap`. What would change in the report with
+        a `HashMap`?
+      answer: >-
+        The totals would be the same, but the three account types could come
+        out in any order, and the order could change between runs.
+
+  - id: queue-stack
+    title: Queue and stack
+    module: module-3
+    lecture: 03-robust-and-modern-java/ordered-collections.md
+    source: L10.2 Ordered Collections
+    a:
+      term: Queue
+      text: First in, first out. offer at the back, poll from the front.
+      code: |
+        scheduled.offer(transaction);
+        scheduled.poll();
+    b:
+      term: Stack
+      text: Last in, first out. push on top, pop from the top.
+      code: |
+        undoStack.push(transaction);
+        undoStack.pop();
+    difference: >-
+      A queue serves whatever waited longest, like a line at a counter. A
+      stack serves whatever arrived last, like undo. Both can be an
+      `ArrayDeque`; the methods you call decide which it is.
+    check:
+      question: >-
+        Two transfers are scheduled, then two are applied at the console.
+        Which one does "Run scheduled" apply first, and which one does "Undo"
+        take back first?
+      answer: >-
+        Run scheduled applies the first transfer that was scheduled. Undo
+        takes back the last transaction that was applied.
