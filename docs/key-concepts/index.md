@@ -57,7 +57,7 @@ New cards appear here in the same week as their lecture.
 
     ---
 
-    Exceptions, testing, files, records and streams.
+    Exceptions and files, maps and sets, lambdas and streams, and unit testing.
 
     Opens in week 9.
 

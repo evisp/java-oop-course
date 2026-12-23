@@ -163,20 +163,26 @@ nav:
       - S8 Many kinds, one loop: 02-designing-with-objects/seminar-8.md
 
   # --- Module 3, weeks 9 to 12 ---------------------------------------------
+  # Planned 23 December. If a week has to be cut, week 12 becomes one testing
+  # session and the GUI starts in its second session.
   # - Robust and Modern Java:
   #     - Overview: 03-robust-and-modern-java/index.md
-  #     - L9.1 When things go wrong: 03-robust-and-modern-java/when-things-go-wrong.md
-  #     - L9.2 Something better than null: 03-robust-and-modern-java/better-than-null.md
-  #     - S9 Failing properly: 03-robust-and-modern-java/seminar-9.md
-  #     - L10.1 Proving it works: 03-robust-and-modern-java/proving-it-works.md
-  #     - L10.2 What is worth testing: 03-robust-and-modern-java/what-to-test.md
-  #     - S10 Tests for your own code: 03-robust-and-modern-java/seminar-10.md
-  #     - L11.1 Writing it down: 03-robust-and-modern-java/writing-files.md
-  #     - L11.2 Reading it back: 03-robust-and-modern-java/reading-files.md
-  #     - S11 Surviving a restart: 03-robust-and-modern-java/seminar-11.md
-  #     - L12.1 Data that does not change: 03-robust-and-modern-java/records.md
-  #     - L12.2 Describing the result: 03-robust-and-modern-java/streams.md
-  #     - S12 The short version: 03-robust-and-modern-java/seminar-12.md
+  #     # week 9
+  #     - L9.1 Exceptions: 03-robust-and-modern-java/exceptions.md
+  #     - L9.2 Files: 03-robust-and-modern-java/files.md
+  #     - S9 Surviving a restart: 03-robust-and-modern-java/seminar-9.md
+  #     # week 10
+  #     - L10.1 Maps and Sets: 03-robust-and-modern-java/maps-and-sets.md
+  #     - L10.2 Ordered Collections: 03-robust-and-modern-java/ordered-collections.md
+  #     - S10 The right collection: 03-robust-and-modern-java/seminar-10.md
+  #     # week 11
+  #     - L11.1 Lambdas: 03-robust-and-modern-java/lambdas.md
+  #     - L11.2 Streams: 03-robust-and-modern-java/streams.md
+  #     - S11 The short version: 03-robust-and-modern-java/seminar-11.md
+  #     # week 12
+  #     - L12.1 Unit Testing: 03-robust-and-modern-java/unit-testing.md
+  #     - L12.2 Test Design: 03-robust-and-modern-java/test-design.md
+  #     - S12 Tests for your own code: 03-robust-and-modern-java/seminar-12.md
 
   # --- Module 4, weeks 13 to 14 --------------------------------------------
   # - Building an Application:

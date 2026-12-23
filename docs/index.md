@@ -95,11 +95,7 @@ One application, across the whole semester. You do not start over, you keep goin
 
 -   **Sprint 2**
 
-    You rewrite it, now that you have felt what a weak design costs. It saves your work, survives bad input, and has tests that prove it still works.
-
--   **Sprint 3**
-
-    A window on top, and a file you can send to someone who will just run it. The model underneath barely changes, and that is the whole argument.
+    The same program, finished. It survives bad input, saves its data, has tests that prove it works, and gets a window on top. The model underneath barely changes, and that is the whole argument.
 
 </div>
 
@@ -117,7 +113,7 @@ One application, across the whole semester. You do not start over, you keep goin
 
 -   **Projects**
 
-    Three sprints across the semester, each one extending the last. The sprints are not optional practice. They are the course.
+    Two sprints across the semester, the second extending the first. The sprints are not optional practice. They are the course.
 
 </div>
 

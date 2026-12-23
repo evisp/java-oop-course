@@ -13,9 +13,10 @@ The full brief, with the requirements and the rubric, opens after Sprint 1 is gr
 | Module 3 | Module 4 |
 |---|---|
 | Exceptions: failing with a clear message instead of crashing | Maven: building the project and managing its libraries |
-| Tests with JUnit, for the rules your program depends on | A JavaFX window on top of your model |
-| Saving your data to files and loading it back | Keeping the model out of the window |
-| Records and streams, where they make the code shorter | Packaging it so someone else can run it |
+| Saving your data to files, as text or binary, and loading it back | A JavaFX window on top of your model |
+| Maps and sets, where a list is the wrong tool | Keeping the model out of the window |
+| Lambdas and streams, where they make the code shorter | Packaging it so someone else can run it |
+| Tests with JUnit, for the rules your program depends on | |
 
 If your Sprint 1 design keeps the rules in the model and the talking in the console, most of Sprint 2 is adding things, not rewriting them.
 

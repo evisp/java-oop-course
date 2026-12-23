@@ -98,16 +98,17 @@ One class is easy. The skill is deciding how classes relate to each other, and k
 
 ### Robust and Modern Java
 
-Code that survives bad input, saves what it made, and proves it works. This is where your programs start behaving like real software.
+Code that survives bad input, keeps its data, finds things without searching, and proves it works. This is where your programs start behaving like real software.
 
-<p class="rm-topics"><span>When things go wrong</span><span>Proving it works</span><span>Data that outlives the program</span><span>Lambdas and streams</span></p>
+<p class="rm-topics"><span>Exceptions and files</span><span>Maps and sets</span><span>Lambdas and streams</span><span>Unit testing</span></p>
 
 <p class="rm-label">By the end you can</p>
 
--   Fail honestly with a clear message instead of crashing
--   Write tests before you claim something works
--   Save your data and load it back next time
+-   Fail with a clear message instead of crashing
+-   Save your data and load it back, as text or as bytes
+-   Choose the right collection: a list, a map or a set
 -   Do in three lines what used to take fifteen
+-   Write tests that prove your code works
 
 <div class="rm-foot" markdown>
 <span class="rm-when">Opens in week 9</span>
