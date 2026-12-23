@@ -25,10 +25,6 @@ copyright: Copyright &copy; 2026 Evis Plaku - Course Materials
 # ===========================================================================
 draft_docs: |
   # Module 3, released one week at a time. Delete a week's lines to release it.
-  # week 10
-  03-robust-and-modern-java/maps-and-sets.md
-  03-robust-and-modern-java/ordered-collections.md
-  03-robust-and-modern-java/seminar-10.md
   # week 11
   03-robust-and-modern-java/lambdas.md
   03-robust-and-modern-java/streams.md
@@ -183,10 +179,10 @@ nav:
       - L9.1 Exceptions: 03-robust-and-modern-java/exceptions.md
       - L9.2 Files: 03-robust-and-modern-java/files.md
       - S9 Surviving a restart: 03-robust-and-modern-java/seminar-9.md
-  #     # week 10
-  #     - L10.1 Maps and Sets: 03-robust-and-modern-java/maps-and-sets.md
-  #     - L10.2 Ordered Collections: 03-robust-and-modern-java/ordered-collections.md
-  #     - S10 The right collection: 03-robust-and-modern-java/seminar-10.md
+      # week 10
+      - L10.1 Maps and Sets: 03-robust-and-modern-java/maps-and-sets.md
+      - L10.2 Ordered Collections: 03-robust-and-modern-java/ordered-collections.md
+      - S10 The right collection: 03-robust-and-modern-java/seminar-10.md
   #     # week 11
   #     - L11.1 Lambdas: 03-robust-and-modern-java/lambdas.md
   #     - L11.2 Streams: 03-robust-and-modern-java/streams.md

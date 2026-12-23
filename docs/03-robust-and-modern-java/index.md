@@ -68,7 +68,7 @@ Every week adds to the same bank from the lectures.
 
 ## Week 10. Maps and sets
 
-<div class="grid cards locked" markdown>
+<div class="grid cards" markdown>
 
 -   :material-key-variant:{ .lg .middle } **Maps and Sets**
 
@@ -76,8 +76,7 @@ Every week adds to the same bank from the lectures.
 
     Finding a value by its key without searching, and keeping only one of each.
 
-    Opens in week 10.
-    <!-- [:octicons-arrow-right-24: Lecture 1](maps-and-sets.md) -->
+    [:octicons-arrow-right-24: Lecture 1](maps-and-sets.md)
 
 -   :material-sort-ascending:{ .lg .middle } **Ordered Collections**
 
@@ -85,8 +84,7 @@ Every week adds to the same bank from the lectures.
 
     Sorted maps and sets, and a short look at stacks and queues.
 
-    Opens in week 10.
-    <!-- [:octicons-arrow-right-24: Lecture 2](ordered-collections.md) -->
+    [:octicons-arrow-right-24: Lecture 2](ordered-collections.md)
 
 -   :material-laptop:{ .lg .middle } **The right collection**
 
@@ -94,8 +92,7 @@ Every week adds to the same bank from the lectures.
 
     Replace lists with maps and sets where they fit, and say why.
 
-    Opens in week 10.
-    <!-- [:octicons-arrow-right-24: Seminar](seminar-10.md) -->
+    [:octicons-arrow-right-24: Seminar](seminar-10.md)
 
 -   :material-file-document-outline:{ .lg .middle } **Week 10 slides**
 
@@ -103,7 +100,7 @@ Every week adds to the same bank from the lectures.
 
     The concepts of the week, for revision.
 
-    Opens in week 10.
+    [:octicons-arrow-right-24: Download PDF](../assets/slides/week-10-finding-things-fast.pdf)
 
 </div>
 
