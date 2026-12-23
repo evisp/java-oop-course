@@ -62,7 +62,7 @@ Every week adds to the same bank from the lectures.
 
     The concepts of the week, for revision.
 
-    Slides open in week 9.
+    [:octicons-arrow-right-24: Download PDF](../assets/slides/week-09-when-things-go-wrong.pdf)
 
 </div>
 
